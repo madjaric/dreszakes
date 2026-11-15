@@ -1,0 +1,166 @@
+{
+ "standIn": false,
+ "count": 20,
+ "items": [
+  {
+   "id": "01-real-madrid",
+   "src": "/hero/01-01-real-madrid.webp",
+   "aspect": 0.7781,
+   "product": "team:real-madrid",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "02-arsenal",
+   "src": "/hero/02-02-arsenal.webp",
+   "aspect": 0.7625,
+   "product": "team:arsenal",
+   "source": "1024x1024 webp",
+   "method": "matte"
+  },
+  {
+   "id": "03-liverpool",
+   "src": "/hero/03-03-liverpool.webp",
+   "aspect": 0.7875,
+   "product": "team:liverpool",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "04-como",
+   "src": "/hero/04-04-como.webp",
+   "aspect": 0.7703,
+   "product": "team:como",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "05-aston-villa",
+   "src": "/hero/05-05-aston-villa.webp",
+   "aspect": 0.7688,
+   "product": "team:aston-villa",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "06-juventus",
+   "src": "/hero/06-06-juventus.webp",
+   "aspect": 0.7594,
+   "product": "team:juventus",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "07-as-roma",
+   "src": "/hero/07-07-as-roma.webp",
+   "aspect": 0.7828,
+   "product": "team:as-roma",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "08-ajax",
+   "src": "/hero/08-08-ajax.webp",
+   "aspect": 0.8094,
+   "product": "team:ajax",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "09-barcelona",
+   "src": "/hero/09-09-barcelona.webp",
+   "aspect": 0.9031,
+   "product": "team:barcelona",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "10-psg",
+   "src": "/hero/10-10-psg.webp",
+   "aspect": 0.8375,
+   "product": "team:psg",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "11-chelsea",
+   "src": "/hero/11-11-chelsea.webp",
+   "aspect": 0.8422,
+   "product": "team:chelsea",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "12-psg",
+   "src": "/hero/12-12-psg.webp",
+   "aspect": 0.925,
+   "product": "team:psg",
+   "source": "2000x2000 webp",
+   "method": "colour-key ±3"
+  },
+  {
+   "id": "13-inter",
+   "src": "/hero/13-13-inter.webp",
+   "aspect": 0.9094,
+   "product": "team:inter",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "14-arsenal",
+   "src": "/hero/14-14-arsenal.webp",
+   "aspect": 0.9484,
+   "product": "team:arsenal",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "15-arsenal",
+   "src": "/hero/15-15-arsenal.webp",
+   "aspect": 0.9859,
+   "product": "team:arsenal",
+   "source": "2000x2000 webp",
+   "method": "matte"
+  },
+  {
+   "id": "16-manchester-city",
+   "src": "/hero/16-16-manchester-city.webp",
+   "aspect": 0.8891,
+   "product": "team:manchester-city",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "17-ac-milan",
+   "src": "/hero/17-17-ac-milan.webp",
+   "aspect": 0.9703,
+   "product": "team:ac-milan",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "18-manchester-city",
+   "src": "/hero/18-18-manchester-city.webp",
+   "aspect": 0.9625,
+   "product": "team:manchester-city",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "19-ac-milan",
+   "src": "/hero/19-19-ac-milan.webp",
+   "aspect": 0.9,
+   "product": "team:ac-milan",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  },
+  {
+   "id": "20-valencia",
+   "src": "/hero/20-20-valencia.webp",
+   "aspect": 0.9859,
+   "product": "team:valencia",
+   "source": "1200x1200 webp",
+   "method": "matte"
+  }
+ ]
+}

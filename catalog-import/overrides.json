@@ -1,0 +1,14 @@
+{
+  "_help": "Manual data for the club catalog import. Fill in real values and rerun: node scripts/import-catalog.mjs. A product becomes purchasable (Active) only when it has both a price and at least one size. Leave null / empty for anything not confirmed.",
+  "prices": {
+    "byVersion": {
+      "fan": 4200,
+      "player": 4500
+    },
+    "bySlug": {}
+  },
+  "sizes": {
+    "default": [],
+    "bySlug": {}
+  }
+}

@@ -1,9 +1,0 @@
-# Dres za Keš — robots.txt
-User-agent: *
-Allow: /
-
-# Ne indeksiraj checkout (nema SEO vrednost, sadrži korisničke podatke)
-Disallow: /checkout
-Disallow: /*?v=
-
-Sitemap: https://www.dreszakes.shop/sitemap.xml

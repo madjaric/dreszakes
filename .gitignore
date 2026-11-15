@@ -34,3 +34,12 @@ lerna-debug.log*
 
 # Vercel
 .vercel
+
+# Next.js
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Local catalog database and uploads (production uses Postgres + Blob)
+.data
+public/uploads

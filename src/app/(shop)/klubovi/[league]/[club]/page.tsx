@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getCatalog } from "@/lib/catalog";
+import { leaguePath } from "@/lib/paths";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { CollectionHero, TeamCollection, collectionLd, themeOf } from "@/components/collection/Collections";
+
+type Props = { params: Promise<{ league: string; club: string }> };
+
+async function resolve(leagueSlug: string, clubSlug: string) {
+  const c = await getCatalog();
+  const league = c.leagues.find((l) => l.slug === leagueSlug && l.kind === "club");
+  const team = c.teams.find((t) => t.slug === clubSlug && t.leagueSlug === leagueSlug);
+  return { c, league: league ?? null, team: team ?? null };
+}
+
+export async function generateStaticParams() {
+  const c = await getCatalog();
+  return c.teams.filter((t) => t.kind === "club" && t.leagueSlug).map((t) => ({ league: t.leagueSlug!, club: t.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { league, club } = await params;
+  const { c, team } = await resolve(league, club);
+  if (!team) return {};
+  const hasActive = c.products.some((p) => p.teamSlug === team.slug && p.status !== "draft");
+  const title = `${team.name} dres 2026/27`;
+  const description = `${team.name} dresovi sezone 2026/27 — domaći, gostujući i treći dres, Fan i Player verzija.${hasActive ? " Dostava širom Srbije." : " Kolekcija je u pripremi."}`;
+  return { title, description, alternates: { canonical: team.path }, openGraph: { title, description, url: team.path } };
+}
+
+export default async function ClubPage({ params }: Props) {
+  const { league: ls, club } = await params;
+  const { c, league, team } = await resolve(ls, club);
+  if (!league || !team) notFound();
+  const theme = themeOf(league.theme);
+  const own = c.products.filter((p) => p.teamSlug === team.slug);
+  const active = own.filter((p) => p.status !== "draft");
+  const crumbs = [{ name: "Početna", href: "/" }, { name: "Klubovi", href: "/klubovi" }, { name: league.name, href: leaguePath(league.slug) }, { name: team.name, href: team.path }];
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026/27`, `Dresovi kluba ${team.name}, sezona 2026/27.`, team.path, crumbs, active.map((p) => ({ name: p.title, path: p.path })))) }} />
+      <CollectionHero eyebrow={`${league.name} · Sezona 2026/27`} title={team.name} lead={active.length ? `${active.length} ${active.length === 1 ? "dres" : "dresova"} sezone 2026/27.` : "Kolekcija sezone 2026/27 je u pripremi. Cene i fotografije objavljujemo kada dresovi budu dostupni."} theme={{ ...theme, word: "26/27" }} crumbs={crumbs} />
+      <div className="shell py-14 md:py-20">
+        {!active.length && (
+          <div className="mb-12 flex flex-col gap-4 border border-line bg-coal p-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[52ch] text-silver">Želiš da ti javimo kada {team.name} dresovi stignu? Piši nam na WhatsApp.</p>
+            <a href={whatsappUrl(c.settings.whatsappNumber, `Zdravo! Javite mi kada budu dostupni dresovi: ${team.name} 2026/27.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost shrink-0">Javi mi na WhatsApp</a>
+          </div>
+        )}
+        <TeamCollection c={c} team={team} />
+      </div>
+    </>
+  );
+}
