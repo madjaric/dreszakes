@@ -7,6 +7,7 @@ import { leaguePath } from "@/lib/paths";
 import { toCard } from "@/lib/types";
 import Hero from "@/components/home/Hero";
 import ProductRail from "@/components/home/ProductRail";
+import { railData } from "@/lib/rail";
 import ClubFinder from "@/components/home/ClubFinder";
 import MysteryBox from "@/components/home/MysteryBox";
 import ProductCard from "@/components/ProductCard";
@@ -87,7 +88,7 @@ export default async function Home() {
         <div className="shell mb-10">
           <SectionHead id="h-nova" index="02" eyebrow="Nova sezona" title={<>Kolekcija <span className="serif-accent text-lime">2026/27</span></>} lead="Domaći, gostujući i treći dresovi klubova i reprezentacija, u Fan i Player verziji." link={{ href: "/prodavnica", label: "Svi dresovi" }} />
         </div>
-        <ProductRail products={newest} />
+        <ProductRail {...railData(newest)} />
       </section>
 
       {/* 03 — Club football */}
@@ -108,10 +109,10 @@ export default async function Home() {
             {confs.map((conf) => (
               <div key={conf}>
                 <h3 className="eyebrow mb-3 border-b border-line pb-3">{conf}</h3>
-                <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+                <ul className="flex flex-wrap gap-x-4">
                   {nationals.filter((t) => t.conf === conf).map((t) => (
                     <li key={t.slug}>
-                      <Link href={t.path} className="link-underline text-[0.9375rem] text-silver hover:text-chalk">{t.name}</Link>
+                      <Link href={t.path} className="link-underline inline-block py-2.5 text-[0.9375rem] text-silver hover:text-chalk">{t.name}</Link>
                     </li>
                   ))}
                 </ul>
@@ -153,7 +154,7 @@ export default async function Home() {
       {retro.length > 0 && (
         <section className="border-t border-sepia bg-paper py-20 text-sepia md:py-28" aria-labelledby="h-retro">
           <div className="shell">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-rust">Retro kolekcija</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rust">Retro kolekcija</p>
             <h2 id="h-retro" className="mt-3 font-serif text-[clamp(3rem,9vw,8rem)] italic leading-[0.9]">Dresovi koji pamte.</h2>
             <div className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4 [&_h3]:text-sepia [&_p]:text-sepia/70">
               {retro.map((p) => <ProductCard key={p.slug} p={p} />)}
@@ -168,7 +169,7 @@ export default async function Home() {
         <div className="shell grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
           <figure className="relative overflow-hidden" data-reveal="mask">
             <Image src="/images/fan-vs-player.webp" alt="Detalj grba izbliza: levo Fan verzija, desno Player verzija" width={1200} height={562} sizes="(max-width: 1024px) 100vw, 55vw" className="w-full" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-ink/90 to-transparent px-4 pb-3 pt-10 text-[0.6875rem] font-bold uppercase tracking-[0.18em]">
+            <figcaption className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-ink/90 to-transparent px-4 pb-3 pt-10 text-xs font-bold uppercase tracking-[0.18em]">
               <span>Fan</span><span className="text-lime">Player</span>
             </figcaption>
           </figure>

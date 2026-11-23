@@ -21,6 +21,12 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // Product photos, hero cutouts and share images. File names are reused when a photo is
+      // replaced, so they are cached for a week (and served stale while revalidating), not forever.
+      ...["/catalog/:path*", "/hero/:path*", "/og/:path*", "/images/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      })),
     ];
   },
 };

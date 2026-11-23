@@ -76,7 +76,7 @@ body {
 .display-sm { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 0.95; }
 
 .eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -124,11 +124,12 @@ body {
 .btn-dark { --btn-bg: var(--color-graphite); --btn-fg: var(--color-chalk); border-color: var(--color-line); }
 .btn-dark:hover { border-color: var(--color-silver); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
-.btn-sm { min-height: 40px; padding: 0 1.1rem; font-size: 0.6875rem; }
+.btn-sm { min-height: 40px; padding: 0 1.1rem; font-size: 0.75rem; }
 .btn-block { width: 100%; }
 
 .link-underline {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  background-origin: content-box; /* underline stays under the text when the link has tap padding */
   transition: background-size 0.4s var(--ease-out-expo);
 }
 .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
@@ -137,7 +138,7 @@ body {
 .chip {
   display: inline-flex; align-items: center; gap: 0.4rem;
   height: 22px; padding: 0 0.5rem;
-  font-size: 0.625rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   border: 1px solid var(--color-line); color: var(--color-silver); border-radius: 1px;
   background: rgba(7, 8, 9, 0.6);
 }
@@ -155,7 +156,7 @@ body {
 .field:hover { border-color: #3a4046; }
 .field:focus { outline: none; border-color: var(--color-lime); }
 .field[aria-invalid="true"] { border-color: var(--color-signal); }
-.field-label { display: block; margin-bottom: 0.45rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-steel); }
+.field-label { display: block; margin-bottom: 0.45rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-steel); }
 
 /* ── Product stage: consistent studio backdrop behind every product image ── */
 .stage {
@@ -192,6 +193,8 @@ body {
 }
 
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes dzk-nudge { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-10px); } 60% { transform: translateX(10px); } }
+.dzk-nudge { animation: dzk-nudge 2.4s cubic-bezier(.45,0,.2,1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }

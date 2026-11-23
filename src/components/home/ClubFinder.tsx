@@ -17,7 +17,7 @@ export default function ClubFinder({ leagues, clubs }: { leagues: FinderLeague[]
     return clubs.filter((c) => (league === "all" || c.leagueSlug === league) && (!f || fold(c.name).includes(f)));
   }, [clubs, league, q]);
   const tab = (active: boolean) =>
-    `h-10 shrink-0 border px-4 text-[0.6875rem] font-bold uppercase tracking-[0.18em] transition-colors ${active ? "border-lime bg-lime text-ink" : "border-line text-silver hover:border-silver hover:text-chalk"}`;
+    `h-10 shrink-0 border px-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors ${active ? "border-lime bg-lime text-ink" : "border-line text-silver hover:border-silver hover:text-chalk"}`;
 
   return (
     <div>
@@ -44,7 +44,7 @@ export default function ClubFinder({ leagues, clubs }: { leagues: FinderLeague[]
                   <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/20 transition-opacity duration-500 group-hover:opacity-70" aria-hidden />
                 </>
               )}
-              <span className="relative flex items-center justify-between text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-silver">
+              <span className="relative flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-silver">
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <span className={c.status === "draft" ? "text-steel" : "text-lime"}>{c.count ? `${c.count} ${c.count === 1 ? "dres" : "dresova"}` : STATUS[c.status]}</span>
               </span>

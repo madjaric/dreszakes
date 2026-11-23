@@ -24,7 +24,7 @@ export default async function WorldCupPage() {
       <div className="shell py-14 md:py-20">
         <nav aria-label="Konfederacije" className="no-scrollbar -mx-[var(--gutter)] mb-10 flex gap-1 overflow-x-auto px-[var(--gutter)]">
           {confs.map((cf) => (
-            <a key={cf} href={`#${encodeURIComponent(cf)}`} className="flex h-10 shrink-0 items-center border border-line px-4 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-silver transition-colors hover:border-silver hover:text-chalk">{cf}</a>
+            <a key={cf} href={`#${encodeURIComponent(cf)}`} className="flex h-10 shrink-0 items-center border border-line px-4 text-xs font-bold uppercase tracking-[0.18em] text-silver transition-colors hover:border-silver hover:text-chalk">{cf}</a>
           ))}
         </nav>
         <TeamGrid c={c} league={league} accent={theme.accent} />
@@ -32,8 +32,8 @@ export default async function WorldCupPage() {
           {confs.map((cf) => (
             <section key={cf} id={cf} aria-label={cf}>
               <h2 className="eyebrow mb-3">{cf}</h2>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-                {teams.filter((t) => t.conf === cf).map((t) => <li key={t.slug}><a href={t.path} className="link-underline text-[0.9375rem] text-silver hover:text-chalk">{t.name}</a></li>)}
+              <ul className="flex flex-wrap gap-x-4">
+                {teams.filter((t) => t.conf === cf).map((t) => <li key={t.slug}><a href={t.path} className="link-underline inline-block py-2.5 text-[0.9375rem] text-silver hover:text-chalk">{t.name}</a></li>)}
               </ul>
             </section>
           ))}

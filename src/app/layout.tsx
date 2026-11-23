@@ -3,9 +3,9 @@ import { Big_Shoulders, Instrument_Sans, Instrument_Serif } from "next/font/goog
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/paths";
 
-const display = Big_Shoulders({ subsets: ["latin", "latin-ext"], weight: ["700", "800", "900"], variable: "--font-display-src", display: "swap" });
+const display = Big_Shoulders({ subsets: ["latin", "latin-ext"], weight: "800", variable: "--font-display-src", display: "swap" });
 const sans = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans-src", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-src", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: "400", style: "italic", variable: "--font-serif-src", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

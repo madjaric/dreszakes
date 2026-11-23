@@ -10,7 +10,7 @@ export default function SizePicker({
 }: { sizes: string[]; value: string | null; onChange: (s: string | null) => void; labelId: string; invalid?: boolean; optional?: boolean }) {
   const list = sortSizes(sizes);
   return (
-    <div role="radiogroup" aria-labelledby={labelId} aria-invalid={invalid || undefined} className="flex flex-wrap gap-1.5">
+    <div role="radiogroup" aria-labelledby={labelId} aria-invalid={invalid || undefined} className="grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-1.5 sm:flex sm:flex-wrap">
       {list.map((s) => {
         const on = value === s;
         return (
@@ -25,7 +25,7 @@ export default function SizePicker({
             }}
             data-size={s}
             tabIndex={on || (!value && s === list[0]) ? 0 : -1}
-            className={`h-12 min-w-[3.25rem] flex-1 basis-[3.25rem] border px-2 text-sm font-bold tabular-nums transition-[background,color,border-color,transform] duration-150 active:scale-95 sm:flex-none ${
+            className={`h-12 min-w-[3.25rem] border px-2 text-sm font-bold tabular-nums transition-[background,color,border-color,transform] duration-150 active:scale-95 sm:flex-none ${
               on ? "border-lime bg-lime text-ink" : invalid ? "border-signal/70 hover:border-chalk" : "border-line hover:border-chalk"
             }`}
           >

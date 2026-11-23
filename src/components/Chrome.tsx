@@ -52,7 +52,7 @@ export function BottomNav() {
   const setCart = useCart((s) => s.setOpen);
   const setSearch = useUi((s) => s.setSearch);
   if (/^\/(world-cup\/.+-(fan|player)|dres\/|mystery-dres|checkout)/.test(pathname)) return null;
-  const item = "flex flex-1 flex-col items-center justify-center gap-1 text-[0.625rem] font-semibold uppercase tracking-[0.14em]";
+  const item = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold";
   return (
     <nav aria-label="Brza navigacija" className="fixed inset-x-0 bottom-0 z-40 flex h-[calc(60px+env(safe-area-inset-bottom))] border-t border-line bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
       {TABS.map((t) => {
@@ -71,7 +71,7 @@ export function BottomNav() {
       <button type="button" onClick={() => setCart(true)} className={`${item} relative text-steel`}>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden><path d="M4 6.5h12l-1 10.5H5L4 6.5Zm3 0V5a3 3 0 0 1 6 0v1.5" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg>
         Korpa
-        {count > 0 && <span className="absolute right-[calc(50%-22px)] top-1.5 grid h-4 min-w-4 place-items-center bg-lime px-1 text-[0.625rem] font-bold tracking-normal text-ink">{count}</span>}
+        {count > 0 && <span className="absolute right-[calc(50%-22px)] top-1 grid h-[18px] min-w-[18px] place-items-center bg-lime px-1 text-xs font-bold tracking-normal text-ink">{count}</span>}
       </button>
     </nav>
   );

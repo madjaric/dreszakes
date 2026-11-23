@@ -1,6 +1,7 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import { useDialog } from "@/lib/use-dialog";
 
 type Opt = { v: string; l: string };
 export type FilterOptions = { leagues: Opt[]; teams: Opt[]; confs: Opt[]; seasons: Opt[]; kits: Opt[]; versions: Opt[]; sizes: Opt[]; kinds: Opt[]; prices: Opt[] };
@@ -19,10 +20,8 @@ export default function ShopFilters({ options, total }: { options: FilterOptions
   const [pending, start] = useTransition();
   const [sheet, setSheet] = useState(false);
 
-  useEffect(() => {
-    document.body.style.overflow = sheet ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [sheet]);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useDialog(sheetRef, sheet, () => setSheet(false));
 
   const set = (key: string, value: string) => {
     const q = new URLSearchParams(sp.toString());
@@ -55,7 +54,7 @@ export default function ShopFilters({ options, total }: { options: FilterOptions
         <option value="">{g.label}</option>
         {g.opts.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
       </select>
-      <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[0.6rem] text-steel">▼</span>
+      <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-steel">▼</span>
     </label>
   );
 
@@ -75,7 +74,7 @@ export default function ShopFilters({ options, total }: { options: FilterOptions
             <select value={sp.get("sort") ?? "novo"} onChange={(e) => set("sort", e.target.value === "novo" ? "" : e.target.value)} className="h-10 cursor-pointer appearance-none border border-line bg-coal pl-3 pr-8 text-[0.8125rem] font-semibold text-silver hover:border-silver">
               {SORTS.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
             </select>
-            <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[0.6rem] text-steel">▼</span>
+            <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-steel">▼</span>
           </label>
         </div>
       </div>
@@ -93,13 +92,13 @@ export default function ShopFilters({ options, total }: { options: FilterOptions
       )}
 
       {/* Mobile: bottom sheet */}
-      <div className={`fixed inset-0 z-[65] lg:hidden ${sheet ? "" : "pointer-events-none"}`} aria-hidden={!sheet}>
+      <div className={`fixed inset-0 z-[65] lg:hidden ${sheet ? "" : "pointer-events-none"}`} aria-hidden={!sheet} inert={!sheet}>
         <button type="button" tabIndex={-1} aria-label="Zatvori filtere" onClick={() => setSheet(false)} className={`absolute inset-0 bg-black/70 transition-opacity duration-300 ${sheet ? "opacity-100" : "opacity-0"}`} />
-        <div role="dialog" aria-modal="true" aria-label="Filteri" className={`absolute inset-x-0 bottom-0 max-h-[86svh] overflow-y-auto border-t border-line bg-coal px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 transition-transform duration-500 ease-[var(--ease-out-expo)] ${sheet ? "translate-y-0" : "translate-y-full"}`}>
+        <div ref={sheetRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Filteri" className={`absolute inset-x-0 bottom-0 max-h-[86svh] overflow-y-auto border-t border-line bg-coal px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 transition-transform duration-500 ease-[var(--ease-out-expo)] ${sheet ? "translate-y-0" : "translate-y-full"}`}>
           <div className="mx-auto mb-4 h-1 w-10 bg-line" aria-hidden />
           <div className="mb-4 flex items-center justify-between">
             <h2 className="display text-2xl">Filteri</h2>
-            <button type="button" onClick={() => setSheet(false)} className="eyebrow h-10 px-2">Zatvori</button>
+            <button type="button" onClick={() => setSheet(false)} data-autofocus className="eyebrow h-11 px-3">Zatvori</button>
           </div>
           <div className="grid grid-cols-2 gap-2">{groups.map((g) => select(g, true))}</div>
           <button type="button" onClick={() => setSheet(false)} className="btn btn-lime btn-block mt-5">Prikaži {total} {total === 1 ? "dres" : "dresova"}</button>

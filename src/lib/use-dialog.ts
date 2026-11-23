@@ -23,7 +23,14 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onC
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const first = el.querySelector<HTMLElement>("[data-autofocus]") ?? el;
-    requestAnimationFrame(() => first.focus({ preventScroll: true }));
+    // Animated dialogs may still be invisible (and so unfocusable) for a few frames: retry briefly.
+    let tries = 0, timer = 0, alive = true;
+    const focus = () => {
+      if (!alive) return;
+      first.focus({ preventScroll: true });
+      if (document.activeElement !== first && tries++ < 12) timer = window.setTimeout(focus, 40);
+    };
+    requestAnimationFrame(focus);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); closeRef.current(); return; }
@@ -36,6 +43,8 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onC
     };
     document.addEventListener("keydown", onKey);
     return () => {
+      alive = false;
+      clearTimeout(timer);
       document.removeEventListener("keydown", onKey);
       outside.forEach((c, i) => { c.inert = wasInert[i]; });
       document.body.style.overflow = prevOverflow;

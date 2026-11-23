@@ -53,7 +53,7 @@ export default function Gallery({ shots, title, badge }: { shots: Shot[]; title:
       <div className="relative">
         <div
           ref={track}
-          className="no-scrollbar flex aspect-square snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+          className="no-scrollbar flex aspect-square w-full min-w-0 snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
           aria-roledescription="galerija" aria-label={`Fotografije: ${title}`}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }

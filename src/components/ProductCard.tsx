@@ -57,7 +57,7 @@ export default function ProductCard({ p, priority, sizes }: { p: ProductCardData
             className="absolute bottom-2 right-2 grid h-11 w-11 place-items-center bg-ink/90 text-lg leading-none backdrop-blur-sm transition-[background,color,width] duration-300 hover:bg-lime hover:text-ink [@media(hover:hover)]:md:bottom-0 [@media(hover:hover)]:md:right-0 [@media(hover:hover)]:md:w-full [@media(hover:hover)]:md:translate-y-1 [@media(hover:hover)]:md:opacity-0 [@media(hover:hover)]:md:group-hover:translate-y-0 [@media(hover:hover)]:md:group-hover:opacity-100 [@media(hover:hover)]:md:group-focus-within:translate-y-0 [@media(hover:hover)]:md:group-focus-within:opacity-100"
           >
             <span aria-hidden className="[@media(hover:hover)]:md:hidden">+</span>
-            <span aria-hidden className="hidden text-[0.6875rem] font-bold uppercase tracking-[0.18em] [@media(hover:hover)]:md:inline">Brzo dodaj +</span>
+            <span aria-hidden className="hidden text-xs font-bold uppercase tracking-[0.18em] [@media(hover:hover)]:md:inline">Brzo dodaj +</span>
           </button>
         )}
       </div>

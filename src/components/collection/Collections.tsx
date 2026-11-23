@@ -37,11 +37,11 @@ export function CollectionHero({ eyebrow, title, lead, theme, crumbs, stats }: {
       <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: theme.pattern }} aria-hidden />
       <div className={`pointer-events-none absolute -bottom-[0.16em] ${theme.align === "right" ? "left-[var(--gutter)]" : "right-[var(--gutter)]"} display select-none text-[clamp(9rem,34vw,34rem)] leading-none text-transparent [-webkit-text-stroke:1px_#262b30]`} aria-hidden>{theme.word}</div>
       <div className={`shell relative flex flex-col ${al} pb-14 pt-10 md:pb-20 md:pt-16`}>
-        <nav aria-label="Putanja" className="eyebrow flex flex-wrap gap-2">
+        <nav aria-label="Putanja" className="eyebrow -my-3 flex flex-wrap items-center gap-x-2">
           {crumbs.map((c, i) => (
-            <span key={c.href} className="flex gap-2">
+            <span key={c.href} className="flex items-center gap-2">
               {i > 0 && <span aria-hidden>/</span>}
-              {i < crumbs.length - 1 ? <Link href={c.href} className="link-underline hover:text-chalk">{c.name}</Link> : <span className="text-chalk" aria-current="page">{c.name}</span>}
+              {i < crumbs.length - 1 ? <Link href={c.href} className="link-underline inline-block py-3.5 hover:text-chalk">{c.name}</Link> : <span className="text-chalk" aria-current="page">{c.name}</span>}
             </span>
           ))}
         </nav>

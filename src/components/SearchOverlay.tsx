@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useUi } from "@/lib/ui";
 import { rsd, KIT_LABEL, VERSION_LABEL } from "@/lib/format";
 import type { SearchResult } from "@/lib/search";
+import { useDialog } from "@/lib/use-dialog";
 
 const RECENT_KEY = "dzk-recent-searches";
 const readRecent = (): string[] => {
@@ -17,6 +18,8 @@ export default function SearchOverlay() {
   const setOpen = useUi((s) => s.setSearch);
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  useDialog(root, open, () => setOpen(false));
   const [q, setQ] = useState("");
   const [res, setRes] = useState<SearchResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -25,12 +28,7 @@ export default function SearchOverlay() {
   useEffect(() => {
     if (!open) return;
     setRecent(readRecent());
-    const t = setTimeout(() => input.current?.focus(), 60);
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => { clearTimeout(t); document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
-  }, [open, setOpen]);
+  }, [open]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -65,7 +63,7 @@ export default function SearchOverlay() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div role="dialog" aria-modal="true" aria-label="Pretraga" className="fixed inset-0 z-[75] overflow-y-auto bg-ink/97 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+        <motion.div ref={root} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Pretraga" className="fixed inset-0 z-[75] overflow-y-auto bg-ink/97 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           <div className="shell pb-24 pt-5">
             <div className="flex items-center justify-between">
               <span className="eyebrow">Pretraga</span>
@@ -74,7 +72,7 @@ export default function SearchOverlay() {
             <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(`/prodavnica?q=${encodeURIComponent(q.trim())}`); }} className="mt-4 border-b border-line focus-within:border-lime">
               <label htmlFor="search-q" className="sr-only">Pretraži klub, državu ili dres</label>
               <input
-                id="search-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search"
+                id="search-q" ref={input} data-autofocus value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search"
                 placeholder="Klub, država ili dres"
                 className="display display-md w-full bg-transparent py-3 outline-none placeholder:text-slate"
               />

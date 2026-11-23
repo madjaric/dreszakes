@@ -2,32 +2,18 @@
 import { useMemo, useRef, useState } from "react";
 import type { ProductCardData } from "@/lib/types";
 import ProductCard from "../ProductCard";
+import { RAIL_TABS, type RailTabId, type railData } from "@/lib/rail";
 
-const TABS = [
-  { id: "all", label: "Novo" },
-  { id: "home", label: "Domaći" },
-  { id: "away", label: "Gostujući" },
-  { id: "third", label: "Treći" },
-  { id: "player", label: "Player" },
-  { id: "fan", label: "Fan" },
-] as const;
-type TabId = (typeof TABS)[number]["id"];
-
-const match = (p: ProductCardData, t: TabId) =>
-  t === "all" ? true : t === "player" || t === "fan" ? p.version === t : p.kitType === t;
+const TABS = RAIL_TABS;
+type TabId = RailTabId;
 
 /** Horizontal, swipeable campaign rail. Tabs only appear for groups that actually have products. */
-export default function ProductRail({ products }: { products: ProductCardData[] }) {
+export default function ProductRail({ cards, lists }: ReturnType<typeof railData>) {
   const [tab, setTab] = useState<TabId>("all");
   const scroller = useRef<HTMLDivElement>(null);
-  const tabs = useMemo(() => TABS.filter((t) => products.some((p) => match(p, t.id))), [products]);
-  const list = useMemo(() => {
-    const f = products.filter((p) => match(p, tab));
-    // "Novo" shows one kit per team so the rail reads as a collection, not a variant list.
-    if (tab !== "all") return f.slice(0, 16);
-    const seen = new Set<string>();
-    return f.filter((p) => (p.teamSlug && !seen.has(p.teamSlug) ? (seen.add(p.teamSlug), true) : !p.teamSlug)).slice(0, 16);
-  }, [products, tab]);
+  const bySlug = useMemo(() => new Map(cards.map((p) => [p.slug, p])), [cards]);
+  const tabs = TABS.filter((t) => lists[t.id]?.length);
+  const list = (lists[tab] ?? []).map((slug) => bySlug.get(slug)!).filter(Boolean);
 
   const nudge = (dir: 1 | -1) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.8, behavior: "smooth" });
 
@@ -39,7 +25,7 @@ export default function ProductRail({ products }: { products: ProductCardData[] 
             <button
               key={t.id} role="tab" type="button" aria-selected={tab === t.id}
               onClick={() => { setTab(t.id); scroller.current?.scrollTo({ left: 0, behavior: "smooth" }); }}
-              className={`h-10 shrink-0 border px-4 text-[0.6875rem] font-bold uppercase tracking-[0.18em] transition-colors ${tab === t.id ? "border-chalk bg-chalk text-ink" : "border-line text-silver hover:border-silver hover:text-chalk"}`}
+              className={`h-10 shrink-0 border px-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors ${tab === t.id ? "border-chalk bg-chalk text-ink" : "border-line text-silver hover:border-silver hover:text-chalk"}`}
             >
               {t.label}
             </button>

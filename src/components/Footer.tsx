@@ -6,8 +6,9 @@ import type { PublicSettings } from "./SiteProvider";
 import { Wordmark } from "./Header";
 
 export default function Footer({ leagues, settings }: { leagues: CatalogLeague[]; settings: PublicSettings }) {
-  const col = "flex flex-col gap-3 text-sm text-silver";
-  const a = "link-underline w-fit hover:text-chalk";
+  const col = "flex flex-col text-sm text-silver";
+  // 44 px tall rows: comfortable tap targets without changing the visual rhythm.
+  const a = "link-underline w-fit py-3 leading-5 hover:text-chalk";
   return (
     <footer className="border-t border-line bg-coal pb-[calc(60px+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">

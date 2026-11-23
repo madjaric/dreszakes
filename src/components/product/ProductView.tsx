@@ -92,8 +92,8 @@ export default function ProductView({ p }: { p: ProductViewData }) {
         </ol>
       </nav>
 
-      <div className="mt-2 grid gap-7 lg:mt-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="-mx-[var(--gutter)] sm:mx-0 lg:sticky lg:top-[calc(var(--header-h)+20px)] lg:self-start">
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-7 lg:mt-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="-mx-[var(--gutter)] min-w-0 sm:mx-0 lg:sticky lg:top-[calc(var(--header-h)+20px)] lg:self-start">
           {shots.length ? (
             <Gallery shots={shots} title={p.title} badge={badge} />
           ) : (
