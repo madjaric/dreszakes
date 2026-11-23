@@ -1,107 +1,34 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { asc, eq } from "drizzle-orm";
+import fs from "node:fs";
+import path from "node:path";
 import manifest from "@seed/club-catalog.json";
 import { getDb } from "@/db/client";
-import { leagues, products, settings, teams } from "@/db/schema";
-import { DEFAULT_SETTINGS, type SiteSettings } from "@/db/seed";
-import type { CatalogProduct, CatalogLeague, CatalogTeam } from "./types";
-import { productPath, teamPath } from "./paths";
+import { buildCatalog, type Catalog } from "./catalog-build";
+import type { CatalogProduct } from "./types";
 
+export type { Catalog };
 export const CATALOG_TAG = "catalog";
 
-export type Catalog = {
-  leagues: CatalogLeague[];
-  teams: CatalogTeam[];
-  products: CatalogProduct[];
-  settings: SiteSettings;
-};
+/**
+ * Where the storefront reads its catalog from:
+ *  - DATABASE_URL set, or local development → the database (admin edits are visible).
+ *  - Vercel without DATABASE_URL → .catalog/snapshot.json, written at build time by
+ *    scripts/snapshot-catalog.ts from the same seed + import pipeline. This avoids seeding an
+ *    in-memory database on every serverless cold start. CATALOG_SOURCE=db|snapshot overrides.
+ */
+const useSnapshot = () =>
+  process.env.CATALOG_SOURCE === "snapshot" || (process.env.CATALOG_SOURCE !== "db" && !!process.env.VERCEL && !process.env.DATABASE_URL);
+
+let snapshot: Catalog | null = null;
+function readSnapshot(): Catalog {
+  if (!snapshot) snapshot = JSON.parse(fs.readFileSync(path.join(process.cwd(), ".catalog", "snapshot.json"), "utf8")) as Catalog;
+  return snapshot;
+}
 
 async function load(): Promise<Catalog> {
-  const db = await getDb();
-  const [lg, tm, pr, st] = await Promise.all([
-    db.select().from(leagues).orderBy(asc(leagues.sort), asc(leagues.id)),
-    db.select().from(teams).orderBy(asc(teams.sort), asc(teams.id)),
-    db.select().from(products).orderBy(asc(products.sort), asc(products.id)),
-    db.select().from(settings).where(eq(settings.key, "site")),
-  ]);
-  const leagueById = new Map(lg.map((l) => [l.id, l]));
-  const teamById = new Map(tm.map((t) => [t.id, t]));
-
-  const catalogTeams: CatalogTeam[] = tm
-    .filter((t) => t.status !== "hidden")
-    .map((t) => {
-      const league = t.leagueId ? leagueById.get(t.leagueId) : undefined;
-      return {
-        id: t.id,
-        slug: t.slug,
-        name: t.name,
-        kind: t.kind,
-        leagueSlug: league?.slug ?? null,
-        leagueName: league?.name ?? null,
-        conf: t.conf,
-        flag: t.flag,
-        colors: t.colors ?? {},
-        path: teamPath(t.kind, league?.slug ?? null, t.slug),
-      };
-    });
-  const cTeamById = new Map(catalogTeams.map((t) => [t.id, t]));
-
-  const catalogProducts: CatalogProduct[] = pr.flatMap((p) => {
-    const team = p.teamId ? cTeamById.get(p.teamId) : undefined;
-    if (p.teamId && !team) return [];
-    const rawTeam = p.teamId ? teamById.get(p.teamId) : undefined;
-    return [
-      {
-        id: p.id,
-        slug: p.slug,
-        kind: p.kind,
-        season: p.season,
-        kitType: p.kitType,
-        version: p.version,
-        retro: p.retro,
-        title: p.title,
-        description: p.description,
-        price: p.price,
-        status: p.status,
-        sizes: p.sizes ?? [],
-        personalization: p.personalization,
-        images: p.images ?? {},
-        seoTitle: p.seoTitle,
-        seoDescription: p.seoDescription,
-        featured: p.featured,
-        teamSlug: team?.slug ?? null,
-        teamName: team?.name ?? null,
-        teamKind: team?.kind ?? null,
-        flag: team?.flag ?? null,
-        conf: team?.conf ?? null,
-        leagueSlug: team?.leagueSlug ?? null,
-        leagueName: team?.leagueName ?? null,
-        colors: (p.kitType && rawTeam?.colors?.[p.kitType]) || null,
-        path: productPath(p.kind, team?.kind ?? null, p.slug),
-        createdAt: new Date(p.createdAt).toISOString(),
-        updatedAt: new Date(p.updatedAt).toISOString(),
-      },
-    ];
-  });
-
-  return {
-    leagues: lg
-      .filter((l) => l.status !== "hidden")
-      .map((l) => ({
-        id: l.id,
-        slug: l.slug,
-        name: l.name,
-        kind: l.kind,
-        country: l.country,
-        tagline: l.tagline,
-        theme: l.theme,
-        status: l.status as "active" | "coming_soon",
-      })),
-    teams: catalogTeams,
-    products: catalogProducts,
-    settings: { ...DEFAULT_SETTINGS, ...((st[0]?.value as Partial<SiteSettings>) ?? {}) },
-  };
+  if (useSnapshot()) return readSnapshot();
+  return buildCatalog(await getDb());
 }
 
 /** The cache key includes the import manifest version, so a new import is never served from a stale cache. */

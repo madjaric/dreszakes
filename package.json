@@ -8,12 +8,12 @@
   },
   "scripts": {
     "dev": "next dev -p 5320",
-    "build": "next build",
+    "build": "tsx scripts/snapshot-catalog.ts && next build",
     "start": "next start -p 5321",
     "lint": "next lint",
-    "db:push": "tsx scripts/db-push.ts",
-    "db:seed": "tsx scripts/seed.ts",
-    "images": "node scripts/optimize-images.mjs"
+    "catalog:import": "node scripts/import-catalog.mjs",
+    "catalog:snapshot": "tsx scripts/snapshot-catalog.ts",
+    "hero:build": "node scripts/build-hero.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.16",

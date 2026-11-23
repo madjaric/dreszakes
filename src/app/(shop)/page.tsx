@@ -217,7 +217,7 @@ export default async function Home() {
             <ul className="mt-8 divide-y divide-line border-y border-line text-[0.9375rem]">
               <li className="flex justify-between gap-6 py-4"><span className="eyebrow pt-1">Dostava</span><span className="text-right text-silver">{s.deliveryText}{s.freeShipping ? " · besplatna" : ""}</span></li>
               <li className="flex justify-between gap-6 py-4"><span className="eyebrow pt-1">Potvrda</span><span className="text-right text-silver">Porudžbinu potvrđuješ putem WhatsApp-a</span></li>
-              {s.freeMysteryAt > 0 && <li className="flex justify-between gap-6 py-4"><span className="eyebrow pt-1">Akcija</span><span className="text-right text-silver">Na {s.freeMysteryAt} dresa — Mystery Dres gratis</span></li>}
+              {s.freeMysteryAt > 0 && <li className="flex justify-between gap-6 py-4"><span className="eyebrow pt-1">Akcija</span><span className="text-right text-silver">Uz {s.freeMysteryAt}+ dresa — jedan Mystery Dres gratis</span></li>}
             </ul>
             <Link href="/dostava-i-narucivanje" className="btn btn-ghost mt-8">Dostava i naručivanje</Link>
           </div>

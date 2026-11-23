@@ -15,7 +15,7 @@ export default async function Delivery() {
     { k: "Naručivanje", v: "Izaberi dres, veličinu i opcije, dodaj u korpu i popuni podatke za dostavu. Porudžbina se šalje kao WhatsApp poruka i važi kada je potvrdimo u razgovoru." },
     { k: "Rok isporuke", v: `${s.deliveryText}, na teritoriji Srbije.` },
     { k: "Cena dostave", v: s.freeShipping ? "Dostava je besplatna za sve porudžbine." : "Cenu dostave potvrđujemo pri potvrdi porudžbine." },
-    ...(s.freeMysteryAt > 0 ? [{ k: "Akcija", v: `Za svaka ${s.freeMysteryAt} poručena dresa dobijaš Mystery Dres gratis.` }] : []),
+    ...(s.freeMysteryAt > 0 ? [{ k: "Akcija", v: `Uz porudžbinu od ${s.freeMysteryAt} ili više dresova dobijaš jedan Mystery Dres gratis. Veličinu gratis dresa biraš u korpi.` }] : []),
     { k: "Plaćanje", v: "Na sajtu se ništa ne naplaćuje. Način plaćanja dogovaramo pri potvrdi porudžbine." },
     { k: "Zamena i reklamacije", v: "Za zamenu veličine ili reklamaciju javi nam se putem WhatsApp-a." },
   ];

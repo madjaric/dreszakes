@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   reactStrictMode: true,
   turbopack: { root: __dirname },
+  // The build-time catalog snapshot must ship with every server function (see src/lib/catalog.ts).
+  outputFileTracingIncludes: { "/*": ["./.catalog/snapshot.json"] },
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
   images: {

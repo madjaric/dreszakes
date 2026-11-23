@@ -13,7 +13,16 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
 export const ALL_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 /** Every size the catalog can contain, in order. Sizes above XXL are shown only where a product has them. */
 export const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
-export const sizeRun = (sizes: string[]) => [...new Set([...ALL_SIZES, ...sizes])].sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
+/** A product's own sizes in display order. Only sizes the product actually has are ever shown. */
+export const sortSizes = (sizes: string[]) => [...new Set(sizes)].sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
+/** Compact range for cards: "S–4XL" when the run is continuous, otherwise the list. */
+export function sizeRange(sizes: string[]) {
+  const s = sortSizes(sizes);
+  if (s.length < 3) return s.join(" · ");
+  const idx = s.map((x) => SIZE_ORDER.indexOf(x));
+  const continuous = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  return continuous ? `${s[0]}–${s[s.length - 1]}` : s.join(" · ");
+}
 
 /** Studio photographs (imported albums) fill their frame; white-background product shots sit on a plate. */
 export const isStudioPhoto = (src: string | null | undefined) => !!src && src.startsWith("/catalog/");

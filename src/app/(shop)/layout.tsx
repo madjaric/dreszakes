@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import SearchOverlay from "@/components/SearchOverlay";
 import { BottomNav, RevealInit, Toast } from "@/components/Chrome";
+import QuickAddSheet from "@/components/QuickAddSheet";
 import { SiteProvider, type PublicSettings } from "@/components/SiteProvider";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
@@ -16,6 +17,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
     freeMysteryAt: s.freeMysteryAt,
     instagramUrl: s.instagramUrl,
     instagramHandle: s.instagramHandle,
+    mysterySizes: c.products.find((p) => p.kind === "mystery" && p.status === "active")?.sizes ?? [],
   };
   const hasRetro = c.products.some((p) => p.retro && p.status !== "draft");
   const nav: NavItem[] = [
@@ -34,6 +36,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <BottomNav />
       <CartDrawer />
       <SearchOverlay />
+      <QuickAddSheet />
       <Toast />
       <RevealInit />
     </SiteProvider>

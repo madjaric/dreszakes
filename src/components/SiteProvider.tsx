@@ -9,6 +9,8 @@ export type PublicSettings = {
   freeMysteryAt: number;
   instagramUrl: string;
   instagramHandle: string;
+  /** Sizes offered for the Mystery Dres (also used for the free gift). */
+  mysterySizes: string[];
 };
 
 const Ctx = createContext<PublicSettings | null>(null);
