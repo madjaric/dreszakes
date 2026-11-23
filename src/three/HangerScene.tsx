@@ -457,8 +457,9 @@ function Loader({ items, quality, onTexture, onReady }: { items: HangerItem[]; q
       }
     })();
     return () => { alive = false; };
+    // Loaded once per item list; a later quality step keeps the textures already on the GPU.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, quality]);
+  }, [items]);
   return null;
 }
 
@@ -471,13 +472,17 @@ export default function HangerCanvas({ items, quality: initialQuality, playIntro
   const mobile = rig.mobile;
   const radius = Math.max(3.4, (items.length * SLOT) / (Math.PI * 2));
   const loaded = textures.filter(Boolean).length;
+  const idleFps = mobile || quality !== "high" ? 30 : 60;
 
   const shared = useMemo<Shared>(() => {
     const seg: [number, number] = quality === "high" ? [30, 38] : quality === "medium" ? [22, 28] : [14, 18];
     return { cloth: [0.7, 3.1, 5.5].map((s) => clothGeometry(seg, s, quality !== "low")), hit: new THREE.PlaneGeometry(1, CLOTH_H * 0.96) };
   }, [quality]);
   useEffect(() => () => { shared.cloth.forEach((g) => g.dispose()); shared.hit.dispose(); }, [shared]);
-  useEffect(() => () => textures.forEach((t) => t?.dispose()), [textures]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Textures live as long as the canvas (quality changes reuse them); released once on unmount.
+  const texRef = useRef(textures);
+  texRef.current = textures;
+  useEffect(() => () => texRef.current.forEach((t) => t?.dispose()), []);
 
   useMemo(() => {
     rig.count = items.length;
@@ -513,6 +518,8 @@ export default function HangerCanvas({ items, quality: initialQuality, playIntro
         aria-hidden
       >
         <PerformanceMonitor
+          // Idle frames are capped on purpose, so "slow" means well below that cap, not below 60.
+          bounds={() => [idleFps * 0.75, idleFps]}
           flipflops={3}
           onDecline={() => {
             // First lower the resolution, then step the scene down a tier.
@@ -524,7 +531,7 @@ export default function HangerCanvas({ items, quality: initialQuality, playIntro
           }}
         />
         <Suspense fallback={null}>
-          <Stage radius={radius} quality={quality} shift={shift} idleFps={mobile || quality !== "high" ? 30 : 60} shadowKey={loaded === items.length ? 1 : 0}>
+          <Stage radius={radius} quality={quality} shift={shift} idleFps={idleFps} shadowKey={loaded === items.length ? 1 : 0}>
             <Rack radius={radius} quality={quality} />
             {items.map((it, i) => (
               <Jersey key={it.slug + i} index={i} item={it} radius={radius} quality={quality} shared={shared} tex={textures[i]} onOpen={onOpen} />

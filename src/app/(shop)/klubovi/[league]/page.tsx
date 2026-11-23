@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { leaguePath } from "@/lib/paths";
 import { CollectionHero, TeamGrid, collectionLd, themeOf } from "@/components/collection/Collections";
+import { openGraph, teamImage } from "@/lib/og";
 
 type Props = { params: Promise<{ league: string }> };
 
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const clubs = c.teams.filter((t) => t.leagueSlug === league.slug).map((t) => t.name);
   const label = /klubovi$/i.test(league.name) || league.name === "Škotska" ? `${league.name} —` : league.name;
   const title = `${label} dresovi 2026/27`;
-  const description = `${league.name}: dresovi sezone 2026/27 — ${clubs.slice(0, 6).join(", ")}${clubs.length > 6 ? " i drugi" : ""}. Domaći, gostujući i treći dres, Fan i Player verzija.`;
-  return { title, description, alternates: { canonical: leaguePath(league.slug) }, openGraph: { title, description, url: leaguePath(league.slug) } };
+  const description = `${league.name}: dresovi sezone 2026/27 — ${clubs.slice(0, 4).join(", ")}${clubs.length > 4 ? " i drugi" : ""}. Domaći, gostujući i treći dres, Fan i Player verzija.`;
+  return { title, description, alternates: { canonical: leaguePath(league.slug) }, openGraph: openGraph(title, description, leaguePath(league.slug), teamImage(c, (t) => c.teams.some((x) => x.slug === t && x.leagueSlug === league.slug))) };
 }
 
 export default async function LeaguePage({ params }: Props) {

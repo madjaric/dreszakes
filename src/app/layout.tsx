@@ -10,7 +10,7 @@ const serif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: "400",
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Fudbalski dresovi — klubovi i reprezentacije 2026/27 | Dres za Keš",
+    default: "Fudbalski dresovi klubova i reprezentacija | Dres za Keš",
     template: "%s | Dres za Keš",
   },
   description:

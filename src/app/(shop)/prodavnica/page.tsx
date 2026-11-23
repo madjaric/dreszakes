@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     description: "Svi fudbalski dresovi na jednom mestu: reprezentacije i klubovi, Fan i Player verzija, Mystery Dres. Filtriraj po timu, ligi, sezoni, veličini i ceni.",
     alternates: { canonical: "/prodavnica" },
     // Filtered and paginated views are not separate landing pages.
-    robots: filtered ? { index: false, follow: true } : undefined,
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

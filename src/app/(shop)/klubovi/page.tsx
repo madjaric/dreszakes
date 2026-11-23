@@ -4,11 +4,12 @@ import { getCatalog, teamCards } from "@/lib/catalog";
 import { leaguePath } from "@/lib/paths";
 import { CollectionHero, collectionLd, themeOf } from "@/components/collection/Collections";
 import ClubFinder from "@/components/home/ClubFinder";
+import { openGraph } from "@/lib/og";
 
 const TITLE = "Klupski dresovi 2026/27 — top 5 evropskih liga";
 const DESC = "Klupske kolekcije fudbalskih dresova sezone 2026/27: Premier League, La Liga, Serie A, Bundesliga i Ligue 1. Domaći, gostujući i treći dresovi, Fan i Player verzija.";
 
-export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: "/klubovi" }, openGraph: { title: TITLE, description: DESC, url: "/klubovi" } };
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: "/klubovi" }, openGraph: openGraph(TITLE, DESC, "/klubovi") };
 
 export default async function ClubsPage() {
   const c = await getCatalog();

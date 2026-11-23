@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import ProductPage, { productMetadata } from "@/components/product/ProductPage";
 import { CollectionHero, TeamCollection, collectionLd, themeOf } from "@/components/collection/Collections";
+import { openGraph } from "@/lib/og";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!team) return {};
   const title = `${team.name} dres 2026 — domaći i gostujući`;
   const description = `Dresovi reprezentacije ${team.name} za Svetsko prvenstvo 2026: domaći i gostujući, Fan i Player verzija. Dostava širom Srbije 10-14 radnih dana.`;
-  return { title, description, alternates: { canonical: team.path }, openGraph: { title, description, url: team.path } };
+  return { title, description, alternates: { canonical: team.path }, openGraph: openGraph(title, description, team.path, (await getCatalog()).products.find((x) => x.teamSlug === team.slug && x.images.front)?.images.front) };
 }
 
 export default async function Page({ params }: Props) {

@@ -4,6 +4,7 @@ import { getCatalog } from "@/lib/catalog";
 import { leaguePath } from "@/lib/paths";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { CollectionHero, TeamCollection, collectionLd, themeOf } from "@/components/collection/Collections";
+import { openGraph, teamImage } from "@/lib/og";
 
 type Props = { params: Promise<{ league: string; club: string }> };
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hasActive = c.products.some((p) => p.teamSlug === team.slug && p.status !== "draft");
   const title = `${team.name} dres 2026/27`;
   const description = `${team.name} dresovi sezone 2026/27 — domaći, gostujući i treći dres, Fan i Player verzija.${hasActive ? " Dostava širom Srbije." : " Kolekcija je u pripremi."}`;
-  return { title, description, alternates: { canonical: team.path }, openGraph: { title, description, url: team.path } };
+  return { title, description, alternates: { canonical: team.path }, openGraph: openGraph(title, description, team.path, teamImage(c, (t) => t === team.slug)) };
 }
 
 export default async function ClubPage({ params }: Props) {

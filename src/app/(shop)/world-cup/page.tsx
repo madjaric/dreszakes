@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { CollectionHero, TeamGrid, collectionLd, themeOf } from "@/components/collection/Collections";
+import { openGraph } from "@/lib/og";
 
 const TITLE = "World Cup 2026 dresovi — 48 reprezentacija";
 const DESC =
-  "Dresovi svih 48 reprezentacija za Svetsko prvenstvo 2026. Argentina, Brazil, Nemačka, Portugal, Francuska, Engleska i ostali — Fan i Player verzija, domaći i gostujući. Dostava širom Srbije.";
+  "Dresovi svih 48 reprezentacija za Svetsko prvenstvo 2026: Argentina, Brazil, Nemačka, Portugal, Francuska i ostali. Fan i Player verzija, dostava širom Srbije.";
 
-export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: "/world-cup" }, openGraph: { title: TITLE, description: DESC, url: "/world-cup" } };
+export const metadata: Metadata = { title: TITLE, description: DESC, alternates: { canonical: "/world-cup" }, openGraph: openGraph(TITLE, DESC, "/world-cup") };
 
 export default async function WorldCupPage() {
   const c = await getCatalog();

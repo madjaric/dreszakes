@@ -6,6 +6,7 @@ import { toCard, type CatalogProduct } from "@/lib/types";
 import ProductCard from "../ProductCard";
 import ProductView, { type VariantLink } from "./ProductView";
 import RecentlyViewed from "./RecentlyViewed";
+import { openGraph } from "@/lib/og";
 
 function crumbs(c: Catalog, p: CatalogProduct) {
   const out = [{ name: "Početna", href: "/" }];
@@ -24,12 +25,7 @@ const variantNote = (p: CatalogProduct) => {
   return [/Golmanski/.test(p.title) ? "golmanski" : "", suffix].filter(Boolean).join(" · ");
 };
 
-/** Sources for the share image: World Cup originals are multi-megabyte, so they use the resized /og copy. */
-export function ogImageFor(src: string | null | undefined) {
-  if (!src) return "/images/logo.png";
-  const m = src.match(/^\/images\/kits\/(.+)\.(jpe?g|png)$/i);
-  return m ? `/og/kits/${m[1]}.jpg` : src;
-}
+export { ogImageFor } from "@/lib/og";
 
 /** Factual description built only from catalog data (no invented specifications). */
 function describe(p: CatalogProduct) {
@@ -50,8 +46,8 @@ export function productMetadata(p: CatalogProduct): Metadata {
     description,
     alternates: { canonical: p.path },
     // Published products with real photographs are indexable even while sizes are on request.
-    robots: p.status === "active" || p.images.front ? undefined : { index: false, follow: true },
-    openGraph: { title: `${title} | ${SITE_NAME}`, description, url: p.path, type: "website", images: [ogImageFor(p.images.front)] },
+    ...(p.status === "active" || p.images.front ? {} : { robots: { index: false, follow: true } }),
+    openGraph: openGraph(title, description, p.path, p.images.front),
   };
 }
 

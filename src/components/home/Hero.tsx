@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -85,7 +86,10 @@ export default function Hero({ items, stats }: { items: HangerItem[]; stats: Her
 
   const stepBy = (dir: 1 | -1) => {
     const n = items.length;
-    centerOn((((useHanger.getState().front + dir) % n) + n) % n);
+    const next = (((useHanger.getState().front + dir) % n) + n) % n;
+    centerOn(next);
+    // Without the 3D loop (reduced motion / no WebGL) nothing else updates the jersey in focus.
+    if (mode !== "webgl") useHanger.getState().setFront(next);
     setActive(null);
     setHinted(true);
   };
@@ -229,12 +233,12 @@ function StaticRack({ items }: { items: HangerItem[] }) {
     <div className="absolute inset-0 flex items-center lg:left-[38%]">
       <div className="absolute inset-x-0 top-[24%] h-[3px] bg-gradient-to-b from-chalk to-steel" aria-hidden />
       <ul className="no-scrollbar flex w-full snap-x gap-2 overflow-x-auto px-[var(--gutter)] pt-[4%]">
-        {items.map((it) => (
+        {items.map((it, i) => (
           <li key={it.slug} className="w-[34vw] max-w-[190px] shrink-0 snap-center">
             <div className="mx-auto h-7 w-px bg-silver" aria-hidden />
             <Link href={it.path} className="block" aria-label={`${it.name} — ${it.sub}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {it.image && <img src={it.image} alt={it.name} loading="lazy" decoding="async" className="mx-auto h-[34svh] max-h-[300px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)]" />}
+              {/* Resized variants; the first few (in view) load with priority. */}
+              {it.image && <Image src={it.image} alt={it.name} width={Math.round(300 * it.aspect)} height={300} sizes="(max-width: 768px) 34vw, 190px" priority={i < 3} loading={i < 3 ? "eager" : "lazy"} className="mx-auto h-[34svh] max-h-[300px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)]" />}
             </Link>
           </li>
         ))}
