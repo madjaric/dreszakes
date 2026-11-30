@@ -46,7 +46,9 @@ Deliberately not done: SearchAction (Google retired the sitelinks search box in 
 
 - Google Search Console: Domain property `dreszakes.shop` verified 2026-11-30 (DNS TXT). Sitemap submitted → "Success, 604 discovered". Indexing requested: `/`, `/saveti`, `/prodavnica`, `/klubovi`.
 - Bing Webmaster Tools: `https://www.dreszakes.shop/` verified (DNS CNAME), sitemap submitted. IndexNow: 608 URLs accepted (HTTP 200).
-- GA4: account "Dres za Keš", property "dreszakes.shop" (Serbia time zone, RSD), web stream G-T2CE3YLV5X. Optional data sharing switched off. To do in GA4 UI: mark `whatsapp_order` as a key event once it first appears.
+- GA4: account "Dres za Keš" (417711565), property "dreszakes.shop" (566271007, Serbia time zone, RSD), web stream G-T2CE3YLV5X. Optional data sharing switched off. Verified in Realtime 2026-11-30: page_view, view_item, add_to_cart, remove_from_cart received. To do once it first appears: mark `whatsapp_order` as a key event.
+- DNS records added for verification: TXT `google-site-verification=…` at apex, CNAME `e750c277…` → verify.bing.com at apex and under `www`, plus an explicit `www` CNAME → cname.vercel-dns-017.com (required: the `…​.www` record otherwise hides www from the zone wildcard — this caused a ~4 h resolution outage on 2026-11-30, fixed the same day).
+- AEO/GEO audit (best-aeo-skill, live): home 86/100, article 88/100, Arsenal club page 78/100 (before dateModified). Remaining suggestions not applied on purpose: FAQPage on non-FAQ pages, named author credentials (no real author), external citations for prices.
 
 ## 5. Google Merchant Center — not set up (owner decision)
 
