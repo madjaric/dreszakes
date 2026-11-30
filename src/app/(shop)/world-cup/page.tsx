@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
-import { CollectionHero, TeamGrid, collectionLd, themeOf } from "@/components/collection/Collections";
+import { CollectionHero, TeamGrid, collectionLd, heroShots, themeOf, versionPrices } from "@/components/collection/Collections";
 import { openGraph } from "@/lib/og";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const TITLE = "World Cup 2026 dresovi — 48 reprezentacija";
 const DESC =
@@ -17,12 +18,13 @@ export default async function WorldCupPage() {
   const theme = themeOf(league.theme);
   const teams = c.teams.filter((t) => t.leagueSlug === league.slug);
   const crumbs = [{ name: "Početna", href: "/" }, { name: "SP 2026", href: "/world-cup" }];
+  const wc = c.products.filter((p) => p.leagueSlug === league.slug);
   const confs = [...new Set(teams.map((t) => t.conf).filter(Boolean))] as string[];
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(league.name, DESC, "/world-cup", crumbs, teams.map((t) => ({ name: `${t.name} dres 2026`, path: t.path })))) }} />
-      <CollectionHero eyebrow="Reprezentacije" title="Svetsko prvenstvo 2026" kicker="Dresovi reprezentacija" lead={league.tagline} theme={theme} crumbs={crumbs} stats={[{ k: "Reprezentacija", v: String(teams.length) }, { k: "Konfederacija", v: String(confs.length) }, { k: "Verzije", v: "Fan · Player" }]} />
-      <div className="shell py-14 md:py-20">
+      <CollectionHero eyebrow="Reprezentacije" title="Svetsko prvenstvo 2026" kicker="Dresovi reprezentacija" lead={league.tagline} theme={theme} crumbs={crumbs} stats={[{ k: "Reprezentacija", v: String(teams.length) }]} mark="world" shots={heroShots(wc, (p) => p.teamSlug ?? p.slug)} prices={versionPrices(wc)} waHref={whatsappUrl(c.settings.whatsappNumber, "Zdravo! Zanima me dres reprezentacije za SP 2026.")} cta={{ href: "#kolekcija", label: "Izaberi reprezentaciju" }} />
+      <div id="kolekcija" className="shell py-14 md:py-20">
         <nav aria-label="Konfederacije" className="no-scrollbar -mx-[var(--gutter)] mb-10 flex gap-1 overflow-x-auto px-[var(--gutter)]">
           {confs.map((cf) => (
             <a key={cf} href={`#${encodeURIComponent(cf)}`} className="flex h-10 shrink-0 items-center border border-line px-4 text-xs font-bold uppercase tracking-[0.18em] text-silver transition-colors hover:border-silver hover:text-chalk">{cf}</a>

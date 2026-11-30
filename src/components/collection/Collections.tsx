@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import LeagueMark from "./LeagueMark";
 import type { Catalog } from "@/lib/catalog";
 import { teamCards } from "@/lib/catalog";
 import { KIT_LABEL, STATUS_LABEL, rsd, seasonShort } from "@/lib/format";
@@ -30,37 +32,130 @@ export const LEAGUE_THEMES: Record<string, Theme> = {
 };
 export const themeOf = (key: string) => LEAGUE_THEMES[key] ?? LEAGUE_THEMES.default;
 
-export function CollectionHero({ eyebrow, title, kicker, lead, theme, crumbs, stats }: { eyebrow: string; title: string; kicker?: string; lead?: string | null; theme: Theme; crumbs: { name: string; href: string }[]; stats?: { k: string; v: string }[] }) {
-  const al = theme.align === "center" ? "items-center text-center" : theme.align === "right" ? "items-end text-right" : "items-start";
+type Product = Catalog["products"][number];
+export type HeroShot = { src: string; alt: string };
+
+/** Up to `n` real product photos for a collection hero: buyable home Fan kits first, one per `key` (team or kit). */
+export function heroShots(products: Product[], key: (p: Product) => string, n = 3): HeroShot[] {
+  const score = (p: Product) => (p.status === "active" ? 0 : 2) + (p.kitType === "home" ? 0 : 1) + (p.version === "fan" ? 0 : 0.5);
+  const seen = new Set<string>();
+  const out: HeroShot[] = [];
+  for (const p of products.filter((x) => x.status !== "draft" && x.images.front).sort((a, b) => score(a) - score(b))) {
+    const k = key(p);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push({ src: p.images.front!, alt: p.title });
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+/** Lowest real Fan / Player price among the collection's published products. */
+export function versionPrices(products: Product[]) {
+  const min = (v: string) => {
+    const ps = products.filter((p) => p.status !== "draft" && p.version === v && p.price != null).map((p) => p.price!);
+    return ps.length ? Math.min(...ps) : null;
+  };
+  return { fan: min("fan"), player: min("player") };
+}
+
+const TRUST = [
+  { k: "wa", t: "Poručivanje preko WhatsApp-a" },
+  { k: "truck", t: "Dostava širom Srbije, 10–14 radnih dana" },
+  { k: "gift", t: "4+ dresa = Mystery dres na poklon" },
+] as const;
+
+function TrustIcon({ k }: { k: (typeof TRUST)[number]["k"] }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 text-[var(--accent)]" aria-hidden focusable="false">
+      {k === "wa" && <path {...p} d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12zM9 9.5c.3 2.2 2.3 4.4 5.5 5.5l1-1.4-1.8-.9-.8.8a5 5 0 0 1-2.4-2.4l.8-.8-.9-1.8z" />}
+      {k === "truck" && <path {...p} d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />}
+      {k === "gift" && <path {...p} d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.5 3 8 4s.5 3 4 3zm0 0s1.5-4 4-3-.5 3-4 3z" />}
+    </svg>
+  );
+}
+
+/**
+ * Collection hero: compact and product-first. Real jersey photos on the right; real prices and the
+ * shop's actual ordering terms on the left, so the first screen sells instead of decorating.
+ */
+export function CollectionHero({ eyebrow, title, kicker, lead, theme, crumbs, stats, mark, shots = [], prices, waHref, cta = { href: "#kolekcija", label: "Pogledaj dresove" } }: {
+  eyebrow: string; title: string; kicker?: string; lead?: string | null; theme: Theme; crumbs: { name: string; href: string }[]; stats?: { k: string; v: string }[];
+  mark?: string | null; shots?: HeroShot[]; prices?: { fan: number | null; player: number | null }; waHref?: string | null; cta?: { href: string; label: string };
+}) {
+  const pics = shots.slice(0, 3);
+  // The first (best) shot sits in front; the other two fan out behind it.
+  const pos = ["z-20 left-1/2 top-[3%] w-[46%] -translate-x-1/2", "z-10 left-[1%] top-[13%] w-[38%] -rotate-[7deg]", "z-10 right-[1%] top-[13%] w-[38%] rotate-[7deg]"];
+  const tile = "border border-line bg-white/[0.03] px-3.5 py-2.5 sm:px-4";
   return (
     <header className="relative overflow-hidden border-b border-line pt-[var(--header-h)]" style={{ "--accent": theme.accent } as React.CSSProperties}>
-      <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: theme.pattern }} aria-hidden />
-      <div className={`pointer-events-none absolute -bottom-[0.16em] ${theme.align === "right" ? "left-[var(--gutter)]" : "right-[var(--gutter)]"} display select-none text-[clamp(9rem,34vw,34rem)] leading-none text-transparent [-webkit-text-stroke:1px_#262b30]`} aria-hidden>{theme.word}</div>
-      <div className={`shell relative flex flex-col ${al} pb-14 pt-10 md:pb-20 md:pt-16`}>
-        <nav aria-label="Putanja" className="eyebrow -my-3 flex flex-wrap items-center gap-x-2">
-          {crumbs.map((c, i) => (
-            <span key={c.href} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden>/</span>}
-              {i < crumbs.length - 1 ? <Link href={c.href} className="link-underline inline-block py-3.5 hover:text-chalk">{c.name}</Link> : <span className="text-chalk" aria-current="page">{c.name}</span>}
-            </span>
-          ))}
-        </nav>
-        <p className="eyebrow mt-10" style={{ color: theme.accent }}>{eyebrow}</p>
-        <h1 className="display display-xl mt-3 max-w-[12ch]">
-          {title}
-          {/* Smaller second line keeps the big name as the visual, while the heading reads "<Klub> dresovi 2026/27". */}
-          {kicker && <span className="mt-3 block font-sans text-[clamp(1rem,2.2vw,1.35rem)] font-semibold leading-snug normal-case tracking-normal text-silver"> {kicker}</span>}
-        </h1>
-        {lead && <p className="mt-6 max-w-[48ch] text-[1.0625rem] text-silver">{lead}</p>}
-        {stats && stats.length > 0 && (
-          <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-            {stats.map((s) => (
-              <div key={s.k} className={theme.align === "right" ? "text-right" : theme.align === "center" ? "text-center" : ""}>
-                <dd className="display text-4xl" style={{ color: theme.accent }}>{s.v}</dd>
-                <dt className="eyebrow mt-1">{s.k}</dt>
+      <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundImage: theme.pattern }} aria-hidden />
+      <div className="pointer-events-none absolute -right-[10%] top-[8%] h-[75%] w-[60%] rounded-full opacity-[0.12] blur-[100px]" style={{ background: theme.accent }} aria-hidden />
+      <div className="shell relative grid items-center gap-x-12 gap-y-8 pb-10 pt-6 md:pb-14 md:pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <nav aria-label="Putanja" className="eyebrow -my-3 flex flex-wrap items-center gap-x-2">
+            {crumbs.map((c, i) => (
+              <span key={c.href} className="flex items-center gap-2">
+                {i > 0 && <span aria-hidden>/</span>}
+                {i < crumbs.length - 1 ? <Link href={c.href} className="link-underline inline-block py-3.5 hover:text-chalk">{c.name}</Link> : <span className="text-chalk" aria-current="page">{c.name}</span>}
+              </span>
+            ))}
+          </nav>
+          <p className="eyebrow mt-6 flex items-center gap-3 md:mt-8" style={{ color: theme.accent }}>
+            {mark && <LeagueMark theme={mark} className="h-4 w-6" />}
+            {eyebrow}
+          </p>
+          <h1 className="display mt-3 text-[clamp(2.9rem,7.4vw,6.4rem)] leading-[0.88]">
+            {title}
+            {/* Smaller second line keeps the name as the visual, while the heading reads "<Klub> dresovi 2026/27". */}
+            {kicker && <span className="mt-3 block font-sans text-[clamp(1rem,2vw,1.3rem)] font-semibold leading-snug normal-case tracking-normal text-silver"> {kicker}</span>}
+          </h1>
+          {lead && <p className="mt-5 max-w-[52ch] text-[0.975rem] leading-relaxed text-silver md:text-[1.0625rem]">{lead}</p>}
+
+          {(prices?.fan != null || prices?.player != null || (stats?.length ?? 0) > 0) && (
+            <dl className="mt-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {prices?.fan != null && (
+                <div className={tile}>
+                  <dt className="eyebrow">Fan<span className="hidden min-[400px]:inline"> verzija</span></dt>
+                  <dd className="mt-0.5 whitespace-nowrap text-base font-bold tabular-nums sm:text-lg text-chalk">od {rsd(prices.fan)}</dd>
+                </div>
+              )}
+              {prices?.player != null && (
+                <div className={tile}>
+                  <dt className="eyebrow">Player<span className="hidden min-[400px]:inline"> verzija</span></dt>
+                  <dd className="mt-0.5 whitespace-nowrap text-base font-bold tabular-nums sm:text-lg text-chalk">od {rsd(prices.player)}</dd>
+                </div>
+              )}
+              {stats?.map((s) => (
+                <div key={s.k} className={tile}>
+                  <dt className="eyebrow">{s.k}</dt>
+                  <dd className="mt-0.5 whitespace-nowrap text-base font-bold tabular-nums sm:text-lg" style={{ color: theme.accent }}>{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div className="mt-7 flex flex-col gap-2 min-[400px]:flex-row sm:gap-3">
+            <a href={cta.href} className="btn btn-lime !px-4 min-[400px]:flex-1 sm:flex-none sm:!px-7">{cta.label} <span aria-hidden>↓</span></a>
+            {waHref && <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost shrink-0 !px-4 sm:!px-7"><span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">Pitaj na WhatsApp-u</span></a>}
+          </div>
+
+          <ul className="mt-7 flex flex-col gap-x-7 gap-y-2.5 text-sm text-silver sm:flex-row sm:flex-wrap">
+            {TRUST.map((x) => (
+              <li key={x.k} className="flex items-center gap-2.5"><TrustIcon k={x.k} />{x.t}</li>
+            ))}
+          </ul>
+        </div>
+
+        {pics.length > 0 && (
+          <div className="relative hidden aspect-[5/4] w-full lg:block" aria-hidden>
+            {pics.map((s, i) => (
+              <div key={s.src} className={`absolute aspect-[4/5] overflow-hidden border border-line bg-coal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] ${pos[pics.length === 1 ? 0 : i]}`}>
+                <Image src={s.src} alt="" fill sizes="(max-width: 1680px) 22vw, 360px" className="object-cover" />
               </div>
             ))}
-          </dl>
+          </div>
         )}
       </div>
     </header>

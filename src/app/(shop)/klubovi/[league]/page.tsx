@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { leaguePath } from "@/lib/paths";
-import { CollectionHero, TeamGrid, collectionLd, themeOf } from "@/components/collection/Collections";
+import { CollectionHero, TeamGrid, collectionLd, heroShots, themeOf, versionPrices } from "@/components/collection/Collections";
 import { openGraph, teamImage } from "@/lib/og";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ league: string }> };
 
@@ -49,8 +50,13 @@ export default async function LeaguePage({ params }: Props) {
         theme={theme}
         crumbs={crumbs}
         stats={[{ k: "Klubova", v: String(withProducts || teams.length) }, { k: "Dresova", v: String(activeCount) }]}
+        mark={league.theme}
+        shots={heroShots(published, (p) => p.teamSlug ?? p.slug)}
+        prices={versionPrices(published)}
+        waHref={whatsappUrl(c.settings.whatsappNumber, `Zdravo! Zanima me dres iz kolekcije ${league.name}.`)}
+        cta={{ href: "#kolekcija", label: "Izaberi klub" }}
       />
-      <div className="shell py-14 md:py-20"><TeamGrid c={c} league={league} accent={theme.accent} /></div>
+      <div id="kolekcija" className="shell py-14 md:py-20"><TeamGrid c={c} league={league} accent={theme.accent} /></div>
     </>
   );
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import ProductPage, { productMetadata } from "@/components/product/ProductPage";
-import { CollectionHero, TeamCollection, collectionLd, themeOf } from "@/components/collection/Collections";
+import { CollectionHero, TeamCollection, collectionLd, heroShots, themeOf, versionPrices } from "@/components/collection/Collections";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { openGraph } from "@/lib/og";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -45,8 +46,8 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026`, `Dresovi reprezentacije ${team.name} za Svetsko prvenstvo 2026.`, team.path, crumbs, own.map((p) => ({ name: p.title, path: p.path })))) }} />
-      <CollectionHero eyebrow={`${team.conf ?? "Reprezentacija"} · SP 2026`} title={team.name} kicker="dres za Svetsko prvenstvo 2026" lead="Domaći i gostujući dres, u Fan i Player verziji." theme={{ ...themeOf("worldcup"), word: team.flag ?? "2026" }} crumbs={crumbs} />
-      <div className="shell py-14 md:py-20"><TeamCollection c={c} team={team} /></div>
+      <CollectionHero eyebrow={`${team.conf ?? "Reprezentacija"} · SP 2026`} title={team.name} kicker="dres za Svetsko prvenstvo 2026" lead="Domaći i gostujući dres, u Fan i Player verziji." theme={themeOf("worldcup")} crumbs={crumbs} shots={heroShots(own, (p) => p.kitType ?? p.slug)} prices={versionPrices(own)} waHref={whatsappUrl(c.settings.whatsappNumber, `Zdravo! Zanima me ${team.name} dres za SP 2026.`)} />
+      <div id="kolekcija" className="shell py-14 md:py-20"><TeamCollection c={c} team={team} /></div>
     </>
   );
 }

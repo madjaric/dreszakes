@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { leaguePath } from "@/lib/paths";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { CollectionHero, SiblingClubs, TeamCollection, clubSummary, collectionLd, themeOf } from "@/components/collection/Collections";
+import { CollectionHero, SiblingClubs, TeamCollection, clubSummary, collectionLd, heroShots, themeOf, versionPrices } from "@/components/collection/Collections";
 import { KIT_LABEL, rsd } from "@/lib/format";
 import { openGraph, teamImage } from "@/lib/og";
 
@@ -50,8 +50,8 @@ export default async function ClubPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026/27`, `Dresovi kluba ${team.name}, sezona 2026/27.`, team.path, crumbs, active.map((p) => ({ name: p.title, path: p.path, updatedAt: p.updatedAt })))) }} />
-      <CollectionHero eyebrow={`${league.name} · Sezona 2026/27`} title={team.name} kicker="dresovi 2026/27" lead={active.length ? clubSummary(c, team) : "Kolekcija sezone 2026/27 je u pripremi. Cene i fotografije objavljujemo kada dresovi budu dostupni."} theme={{ ...theme, word: "26/27" }} crumbs={crumbs} />
-      <div className="shell py-14 md:py-20">
+      <CollectionHero eyebrow={`${league.name} · Sezona 2026/27`} title={team.name} kicker="dresovi 2026/27" lead={active.length ? clubSummary(c, team) : "Kolekcija sezone 2026/27 je u pripremi. Cene i fotografije objavljujemo kada dresovi budu dostupni."} theme={theme} crumbs={crumbs} mark={league.theme} shots={heroShots(active, (p) => p.kitType ?? p.slug)} prices={versionPrices(active)} waHref={whatsappUrl(c.settings.whatsappNumber, `Zdravo! Zanima me ${team.name} dres 2026/27.`)} />
+      <div id="kolekcija" className="shell py-14 md:py-20">
         {!active.length && (
           <div className="mb-12 flex flex-col gap-4 border border-line bg-coal p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[52ch] text-silver">Želiš da ti javimo kada {team.name} dresovi stignu? Piši nam na WhatsApp.</p>
