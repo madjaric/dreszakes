@@ -198,13 +198,13 @@ export default function Hero({ items, stats }: { items: HangerItem[]; stats: Her
       {/* Copy: server-rendered, visible and clickable from the first frame. */}
       <div className="shell pointer-events-none relative z-10 flex flex-1 flex-col pb-[calc(88px+env(safe-area-inset-bottom))] pt-10 md:pb-16 lg:justify-center lg:pt-[calc(var(--header-h)+24px)]">
         <div className="max-w-[640px] lg:max-w-[44%]">
-          <p className="eyebrow eyebrow-lime mb-4 flex items-center gap-3"><span className="h-px w-8 bg-lime" aria-hidden />Sezona 2026/27</p>
           <h1 id="hero-title" className="display text-[clamp(3.1rem,7.4vw,7.6rem)]">
+            <span className="eyebrow eyebrow-lime mb-4 flex items-center gap-3 font-sans leading-normal"><span className="h-px w-8 bg-lime" aria-hidden />Fudbalski dresovi · Sezona 2026/27</span>
             <span className="block">Igra.</span>
             <span className="block">Kultura.</span>
             <span className="block text-lime">Dres.</span>
           </h1>
-          <p className="mt-6 max-w-[36ch] text-[1.0625rem] text-silver">Dresovi klubova i reprezentacija, u Fan i Player verziji. Dostava širom Srbije.</p>
+          <p className="mt-6 max-w-[40ch] text-[1.0625rem] text-silver">Dresovi klubova i reprezentacija u Fan (4.200 RSD) i Player (4.500 RSD) verziji. Poručivanje preko WhatsApp-a, dostava širom Srbije za 10–14 radnih dana.</p>
           <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
             <Link href="/prodavnica" className="btn btn-lime">Istraži kolekciju</Link>
             <Link href="/klubovi" className="btn btn-ghost">Klubovi 26/27</Link>

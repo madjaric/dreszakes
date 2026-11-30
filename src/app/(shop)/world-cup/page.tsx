@@ -21,7 +21,7 @@ export default async function WorldCupPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(league.name, DESC, "/world-cup", crumbs, teams.map((t) => ({ name: `${t.name} dres 2026`, path: t.path })))) }} />
-      <CollectionHero eyebrow="Reprezentacije" title="Svetsko prvenstvo 2026" lead={league.tagline} theme={theme} crumbs={crumbs} stats={[{ k: "Reprezentacija", v: String(teams.length) }, { k: "Konfederacija", v: String(confs.length) }, { k: "Verzije", v: "Fan · Player" }]} />
+      <CollectionHero eyebrow="Reprezentacije" title="Svetsko prvenstvo 2026" kicker="Dresovi reprezentacija" lead={league.tagline} theme={theme} crumbs={crumbs} stats={[{ k: "Reprezentacija", v: String(teams.length) }, { k: "Konfederacija", v: String(confs.length) }, { k: "Verzije", v: "Fan · Player" }]} />
       <div className="shell py-14 md:py-20">
         <nav aria-label="Konfederacije" className="no-scrollbar -mx-[var(--gutter)] mb-10 flex gap-1 overflow-x-auto px-[var(--gutter)]">
           {confs.map((cf) => (

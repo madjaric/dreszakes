@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/catalog";
 import { leaguePath } from "@/lib/paths";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { CollectionHero, TeamCollection, collectionLd, themeOf } from "@/components/collection/Collections";
+import { CollectionHero, SiblingClubs, TeamCollection, clubSummary, collectionLd, themeOf } from "@/components/collection/Collections";
+import { KIT_LABEL, rsd } from "@/lib/format";
 import { openGraph, teamImage } from "@/lib/og";
 
 type Props = { params: Promise<{ league: string; club: string }> };
@@ -24,9 +25,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { league, club } = await params;
   const { c, team } = await resolve(league, club);
   if (!team) return {};
-  const hasActive = c.products.some((p) => p.teamSlug === team.slug && p.status !== "draft");
-  const title = `${team.name} dres 2026/27`;
-  const description = `${team.name} dresovi sezone 2026/27 — domaći, gostujući i treći dres, Fan i Player verzija.${hasActive ? " Dostava širom Srbije." : " Kolekcija je u pripremi."}`;
+  const live = c.products.filter((p) => p.teamSlug === team.slug && p.status !== "draft");
+  const prices = live.map((p) => p.price).filter((x): x is number => x != null);
+  const from = prices.length ? Math.min(...prices) : null;
+  const title = from != null ? `${team.name} dres 2026/27 od ${rsd(from)}` : `${team.name} dres 2026/27`;
+  const kits = (["home", "away", "third"] as const).filter((k) => live.some((p) => p.kitType === k)).map((k) => KIT_LABEL[k].toLowerCase());
+  const min = (v: string) => { const ps = live.filter((p) => p.version === v && p.price != null).map((p) => p.price!); return ps.length ? Math.min(...ps) : null; };
+  const fan = min("fan"), player = min("player");
+  const vers = [fan != null && `Fan ${rsd(fan)}`, player != null && `Player ${rsd(player)}`].filter(Boolean).join(", ");
+  const description = live.length
+    ? `${team.name} dresovi 2026/27: ${kits.join(", ")} dres${vers ? ` (${vers})` : ""}. Poručivanje preko WhatsApp-a, dostava širom Srbije za 10–14 radnih dana.`
+    : `${team.name} dresovi sezone 2026/27. Kolekcija je u pripremi.`;
   return { title, description, alternates: { canonical: team.path }, openGraph: openGraph(title, description, team.path, teamImage(c, (t) => t === team.slug)) };
 }
 
@@ -41,7 +50,7 @@ export default async function ClubPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026/27`, `Dresovi kluba ${team.name}, sezona 2026/27.`, team.path, crumbs, active.map((p) => ({ name: p.title, path: p.path })))) }} />
-      <CollectionHero eyebrow={`${league.name} · Sezona 2026/27`} title={team.name} lead={active.length ? `${active.length} ${active.length === 1 ? "dres" : "dresova"} sezone 2026/27.` : "Kolekcija sezone 2026/27 je u pripremi. Cene i fotografije objavljujemo kada dresovi budu dostupni."} theme={{ ...theme, word: "26/27" }} crumbs={crumbs} />
+      <CollectionHero eyebrow={`${league.name} · Sezona 2026/27`} title={team.name} kicker="dresovi 2026/27" lead={active.length ? clubSummary(c, team) : "Kolekcija sezone 2026/27 je u pripremi. Cene i fotografije objavljujemo kada dresovi budu dostupni."} theme={{ ...theme, word: "26/27" }} crumbs={crumbs} />
       <div className="shell py-14 md:py-20">
         {!active.length && (
           <div className="mb-12 flex flex-col gap-4 border border-line bg-coal p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -50,6 +59,7 @@ export default async function ClubPage({ params }: Props) {
           </div>
         )}
         <TeamCollection c={c} team={team} />
+        <SiblingClubs c={c} team={team} leagueName={league.name} />
       </div>
     </>
   );

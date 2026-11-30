@@ -45,7 +45,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026`, `Dresovi reprezentacije ${team.name} za Svetsko prvenstvo 2026.`, team.path, crumbs, own.map((p) => ({ name: p.title, path: p.path })))) }} />
-      <CollectionHero eyebrow={`${team.conf ?? "Reprezentacija"} · SP 2026`} title={team.name} lead="Domaći i gostujući dres, u Fan i Player verziji." theme={{ ...themeOf("worldcup"), word: team.flag ?? "2026" }} crumbs={crumbs} />
+      <CollectionHero eyebrow={`${team.conf ?? "Reprezentacija"} · SP 2026`} title={team.name} kicker="dres za Svetsko prvenstvo 2026" lead="Domaći i gostujući dres, u Fan i Player verziji." theme={{ ...themeOf("worldcup"), word: team.flag ?? "2026" }} crumbs={crumbs} />
       <div className="shell py-14 md:py-20"><TeamCollection c={c} team={team} /></div>
     </>
   );

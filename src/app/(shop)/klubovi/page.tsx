@@ -19,7 +19,7 @@ export default async function ClubsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd("Klupski dresovi 2026/27", DESC, "/klubovi", crumbs, leagues.map((l) => ({ name: l.name, path: leaguePath(l.slug) })))) }} />
-      <CollectionHero eyebrow="Klupski fudbal · Sezona 2026/27" title="Klubovi" lead={`${clubs.length} klubova iz ${leagues.length} liga. Domaći, gostujući i treći dres, u Fan i Player verziji.`} theme={themeOf("default")} crumbs={crumbs} stats={[{ k: "Liga", v: String(leagues.length) }, { k: "Klubova", v: String(clubs.length) }]} />
+      <CollectionHero eyebrow="Klupski fudbal · Sezona 2026/27" title="Klubovi" kicker="Klupski fudbalski dresovi 2026/27" lead={`${clubs.length} klubova iz ${leagues.length} liga. Domaći, gostujući i treći dres, u Fan i Player verziji.`} theme={themeOf("default")} crumbs={crumbs} stats={[{ k: "Liga", v: String(leagues.length) }, { k: "Klubova", v: String(clubs.length) }]} />
 
       <section className="border-b border-line" aria-label="Lige">
         <ul>

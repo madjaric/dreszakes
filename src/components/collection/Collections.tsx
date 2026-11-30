@@ -30,7 +30,7 @@ export const LEAGUE_THEMES: Record<string, Theme> = {
 };
 export const themeOf = (key: string) => LEAGUE_THEMES[key] ?? LEAGUE_THEMES.default;
 
-export function CollectionHero({ eyebrow, title, lead, theme, crumbs, stats }: { eyebrow: string; title: string; lead?: string | null; theme: Theme; crumbs: { name: string; href: string }[]; stats?: { k: string; v: string }[] }) {
+export function CollectionHero({ eyebrow, title, kicker, lead, theme, crumbs, stats }: { eyebrow: string; title: string; kicker?: string; lead?: string | null; theme: Theme; crumbs: { name: string; href: string }[]; stats?: { k: string; v: string }[] }) {
   const al = theme.align === "center" ? "items-center text-center" : theme.align === "right" ? "items-end text-right" : "items-start";
   return (
     <header className="relative overflow-hidden border-b border-line pt-[var(--header-h)]" style={{ "--accent": theme.accent } as React.CSSProperties}>
@@ -46,7 +46,11 @@ export function CollectionHero({ eyebrow, title, lead, theme, crumbs, stats }: {
           ))}
         </nav>
         <p className="eyebrow mt-10" style={{ color: theme.accent }}>{eyebrow}</p>
-        <h1 className="display display-xl mt-3 max-w-[12ch]">{title}</h1>
+        <h1 className="display display-xl mt-3 max-w-[12ch]">
+          {title}
+          {/* Smaller second line keeps the big name as the visual, while the heading reads "<Klub> dresovi 2026/27". */}
+          {kicker && <span className="mt-3 block font-sans text-[clamp(1rem,2.2vw,1.35rem)] font-semibold leading-snug normal-case tracking-normal text-silver"> {kicker}</span>}
+        </h1>
         {lead && <p className="mt-6 max-w-[48ch] text-[1.0625rem] text-silver">{lead}</p>}
         {stats && stats.length > 0 && (
           <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
@@ -134,3 +138,42 @@ export function collectionLd(name: string, description: string, path: string, cr
 }
 
 export { leaguePath };
+
+/** Factual summary of a club's collection, built only from catalog data (kits, versions, prices, sizes). */
+export function clubSummary(c: Catalog, team: CatalogTeam) {
+  const live = c.products.filter((p) => p.teamSlug === team.slug && p.status !== "draft");
+  if (!live.length) return null;
+  const kits = (["home", "away", "third"] as const).filter((k) => live.some((p) => p.kitType === k)).map((k) => KIT_LABEL[k].toLowerCase());
+  const gk = live.some((p) => /Golmanski/.test(p.title));
+  const versions = (["fan", "player"] as const).filter((v) => live.some((p) => p.version === v));
+  const price = (v: "fan" | "player") => { const ps = live.filter((p) => p.version === v && p.price != null).map((p) => p.price!); return ps.length ? Math.min(...ps) : null; };
+  const vText = versions.map((v) => `${v === "fan" ? "Fan" : "Player"}${price(v) != null ? ` (${rsd(price(v)!)})` : ""}`).join(" i ");
+  const sized = live.filter((p) => p.status === "active" && p.sizes.length);
+  const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} i ${xs[xs.length - 1]}` : xs[0]);
+  const parts = [
+    `U ponudi ${live.length === 1 ? "je" : "su"} ${live.length} ${live.length === 1 ? "model" : "modela"} ${team.name} dresa za sezonu 2026/27: ${list(kits)} dres${gk ? ", uključujući golmanski" : ""}${vText ? `, u ${vText} verziji` : ""}.`,
+    sized.length === live.length
+      ? "Dostupne veličine su navedene na stranici svakog dresa."
+      : sized.length
+        ? `Za ${sized.length} ${sized.length === 1 ? "model" : "modela"} veličine su navedene na stranici dresa, a za ostale ih potvrđujemo na upit.`
+        : "Veličine potvrđujemo na upit pre porudžbine.",
+    "Porudžbina se šalje i potvrđuje preko WhatsApp-a, a dostava širom Srbije traje 10–14 radnih dana.",
+  ];
+  return parts.join(" ");
+}
+
+/** "Ostali klubovi" links inside the same collection: internal links between sibling club pages. */
+export function SiblingClubs({ c, team, leagueName }: { c: Catalog; team: CatalogTeam; leagueName: string }) {
+  const others = c.teams.filter((t) => t.kind === "club" && t.leagueSlug === team.leagueSlug && t.slug !== team.slug && c.products.some((p) => p.teamSlug === t.slug && p.status !== "draft"));
+  if (!others.length) return null;
+  return (
+    <nav aria-labelledby="h-siblings" className="mt-20 border-t border-line pt-10">
+      <h2 id="h-siblings" className="display display-md">Ostali klubovi — {leagueName}</h2>
+      <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+        {others.map((t) => (
+          <li key={t.slug}><Link href={t.path} className="link-underline inline-block py-2.5 text-silver hover:text-chalk">{t.name} dres</Link></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

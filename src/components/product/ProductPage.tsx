@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getCatalog, relatedProducts, type Catalog } from "@/lib/catalog";
 import { KIT_LABEL, sizeRange } from "@/lib/format";
-import { abs, leaguePath, SITE_NAME } from "@/lib/paths";
+import { abs, leaguePath } from "@/lib/paths";
 import { toCard, type CatalogProduct } from "@/lib/types";
 import ProductCard from "../ProductCard";
 import ProductView, { type VariantLink } from "./ProductView";
@@ -26,6 +26,7 @@ const variantNote = (p: CatalogProduct) => {
 };
 
 export { ogImageFor } from "@/lib/og";
+import { ogImageFor } from "@/lib/og";
 
 /** Factual description built only from catalog data (no invented specifications). */
 function describe(p: CatalogProduct) {
@@ -93,23 +94,26 @@ export default async function ProductPage({ p }: { p: CatalogProduct }) {
   const ld: Record<string, unknown>[] = [
     { "@type": "BreadcrumbList", itemListElement: cr.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: abs(x.href) })) },
   ];
-  if (p.status === "active" && p.price != null) {
+  // Every published product with a real price gets Product markup. Availability is only stated for
+  // purchasable products (made to order → BackOrder); "na upit" models carry the price without a stock claim.
+  if (p.status !== "draft" && p.price != null) {
+    const photos = [...new Set([p.images.front, ...(p.images.gallery ?? [])].filter(Boolean) as string[])].slice(0, 6).map((x) => abs(ogImageFor(x)));
+    const buyable = p.status === "active" && p.sizes.length > 0;
     ld.push({
       "@type": "Product",
       name: p.title,
       description: describe(p),
-      image: p.images.front ? abs(p.images.front) : abs("/images/logo.png"),
+      image: photos.length ? photos : [abs("/images/logo.png")],
       sku: p.slug,
       category: "Fudbalski dresovi",
-      size: p.sizes,
+      ...(buyable ? { size: p.sizes } : {}),
       offers: {
         "@type": "Offer",
         url: abs(p.path),
         priceCurrency: "RSD",
         price: p.price,
-        // Ordered on request and delivered in 10–14 working days; stock is not tracked, so it is not claimed as in stock.
-        availability: "https://schema.org/BackOrder",
-        seller: { "@type": "Organization", name: SITE_NAME },
+        ...(buyable ? { availability: "https://schema.org/BackOrder" } : {}),
+        seller: { "@id": abs("/#organization") },
       },
     });
   }

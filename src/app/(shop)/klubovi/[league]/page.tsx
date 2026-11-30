@@ -44,6 +44,7 @@ export default async function LeaguePage({ params }: Props) {
       <CollectionHero
         eyebrow={`${league.country ?? "Klupski fudbal"} · Sezona 2026/27`}
         title={league.name}
+        kicker="klupski dresovi 2026/27"
         lead={league.tagline ?? (activeCount ? "Domaći, gostujući i treći dres, u Fan i Player verziji." : "Kolekcija sezone 2026/27 je u pripremi. Dresovi se pojavljuju ovde čim budu dostupni za poručivanje.")}
         theme={theme}
         crumbs={crumbs}
