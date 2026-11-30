@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cartTotal, giftEarned, useCart, type CartItem, type LiveProduct } from "@/lib/cart";
@@ -44,6 +45,14 @@ export default function Checkout() {
   }, []);
   useEffect(() => { try { sessionStorage.setItem("dzk-checkout", JSON.stringify(form)); } catch {} }, [form]);
 
+  // GA4: one begin_checkout per visit to this page, once the persisted cart is available.
+  const begun = useRef(false);
+  useEffect(() => {
+    if (begun.current || !items.length) return;
+    begun.current = true;
+    track("begin_checkout", { currency: "RSD", value: cartTotal(items), items: items.map((i) => ({ item_id: i.slug, item_name: i.title, price: i.price, quantity: i.qty, item_variant: i.size })) });
+  }, [items]);
+
   // Re-check prices and availability against the live catalog once the cart is loaded.
   const slugKey = items.map((i) => i.slug).sort().join(",");
   useEffect(() => {
@@ -83,6 +92,7 @@ export default function Checkout() {
     const g = gift && giftSize ? { size: giftSize } : null;
     const message = buildOrderMessage(items, form, { deliveryText: site.deliveryText, gift: g, code });
     // Opened from the click itself so browsers allow it. A null handle means it was blocked.
+    track("whatsapp_order", { currency: "RSD", value: total, items: items.map((i) => ({ item_id: i.slug, item_name: i.title, price: i.price, quantity: i.qty, item_variant: i.size })) });
     const w = window.open(whatsappUrl(site.whatsappNumber, message), "_blank");
     if (w) w.opener = null;
     setSent({ code, message, opened: !!w, items, total, gift: g?.size ?? null });

@@ -33,6 +33,7 @@ export default function Footer({ leagues, settings }: { leagues: CatalogLeague[]
           <Link href="/vodic-za-velicine" className={a}>Vodič za veličine</Link>
           <Link href="/dostava-i-narucivanje" className={a}>Dostava i naručivanje</Link>
           <Link href="/saveti" className={a}>Saveti za kupovinu</Link>
+          <Link href="/privatnost" className={a}>Privatnost i kolačići</Link>
         </nav>
         <div className={col}>
           <h2 className="eyebrow mb-1">Kontakt</h2>

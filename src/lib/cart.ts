@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { track } from "./analytics";
 
 export type Personalization = { name: string; number: string };
 
@@ -58,7 +59,8 @@ export const useCart = create<CartState>()(
       open: false,
       hydrated: false,
       pulse: 0,
-      add: (item) =>
+      add: (item) => {
+        track("add_to_cart", { currency: "RSD", value: item.price * item.qty, items: [{ item_id: item.slug, item_name: item.title, price: item.price, quantity: item.qty, item_variant: item.size }] });
         set((s) => {
           const key = keyOf(item);
           const existing = s.items.find((i) => i.key === key);
@@ -66,10 +68,15 @@ export const useCart = create<CartState>()(
             ? s.items.map((i) => (i.key === key ? { ...i, qty: Math.min(MAX_QTY, i.qty + item.qty), price: item.price, notice: null } : i))
             : [...s.items, { ...item, key, notice: null }];
           return { items, pulse: s.pulse + 1, open: true };
-        }),
+        });
+      },
       setQty: (key, qty) =>
         set((s) => ({ items: s.items.map((i) => (i.key === key ? { ...i, qty: Math.max(1, Math.min(MAX_QTY, qty)) } : i)) })),
-      remove: (key) => set((s) => ({ items: s.items.filter((i) => i.key !== key) })),
+      remove: (key) => {
+        const it = get().items.find((i) => i.key === key);
+        if (it) track("remove_from_cart", { currency: "RSD", value: it.price * it.qty, items: [{ item_id: it.slug, item_name: it.title, price: it.price, quantity: it.qty, item_variant: it.size }] });
+        set((s) => ({ items: s.items.filter((i) => i.key !== key) }));
+      },
       clear: () => set({ items: [], giftSize: null }),
       setOpen: (open) => set({ open }),
       setGiftSize: (giftSize) => set({ giftSize }),

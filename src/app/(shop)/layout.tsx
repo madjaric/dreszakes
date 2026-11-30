@@ -5,6 +5,7 @@ import CartDrawer from "@/components/CartDrawer";
 import SearchOverlay from "@/components/SearchOverlay";
 import { BottomNav, RevealInit, Toast } from "@/components/Chrome";
 import QuickAddSheet from "@/components/QuickAddSheet";
+import Analytics from "@/components/Analytics";
 import { SiteProvider, type PublicSettings } from "@/components/SiteProvider";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
@@ -33,6 +34,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <Header nav={nav} />
       <main id="sadrzaj">{children}</main>
       <Footer leagues={c.leagues} settings={settings} />
+      <Analytics />
       <BottomNav />
       <CartDrawer />
       <SearchOverlay />

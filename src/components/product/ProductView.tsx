@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
@@ -45,6 +46,11 @@ export default function ProductView({ p }: { p: ProductViewData }) {
   const [stuck, setStuck] = useState(false);
   const buyRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef<HTMLDivElement>(null);
+
+  // GA4 product view (no-op unless the tag is on the page).
+  useEffect(() => {
+    track("view_item", { currency: "RSD", value: p.price ?? 0, items: [{ item_id: p.slug, item_name: p.title, price: p.price }] });
+  }, [p.slug, p.title, p.price]);
 
   // Recently viewed (local only).
   useEffect(() => {
@@ -181,7 +187,7 @@ export default function ProductView({ p }: { p: ProductViewData }) {
                   <SizePicker sizes={p.sizes} value={askSize} onChange={setAskSize} labelId="ask-size" optional />
                 </div>
               )}
-              <a href={askUrl} target="_blank" rel="noopener noreferrer" className={`btn mt-4 ${inquiry ? "btn-lime btn-block" : "btn-ghost"}`}>Pitaj na WhatsApp-u</a>
+              <a href={askUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_inquiry", { item_id: p.slug, item_name: p.title })} className={`btn mt-4 ${inquiry ? "btn-lime btn-block" : "btn-ghost"}`}>Pitaj na WhatsApp-u</a>
             </div>
           )}
 

@@ -6,7 +6,7 @@ import { ARTICLES } from "@/lib/saveti";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const c = await getCatalog();
   const hasRetro = c.products.some((p) => p.retro && p.status !== "draft");
-  const statics = ["/", "/prodavnica", "/klubovi", "/vodic-za-velicine", "/dostava-i-narucivanje", "/saveti", ...(hasRetro ? ["/retro"] : [])];
+  const statics = ["/", "/prodavnica", "/klubovi", "/vodic-za-velicine", "/dostava-i-narucivanje", "/saveti", "/privatnost", ...(hasRetro ? ["/retro"] : [])];
   return [
     ...statics.map((p) => ({ url: abs(p), changeFrequency: "daily" as const, priority: p === "/" ? 1 : 0.8 })),
     ...c.leagues.map((l) => ({ url: abs(leaguePath(l.slug)), changeFrequency: "daily" as const, priority: 0.9 })),
