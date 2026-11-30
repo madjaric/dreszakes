@@ -38,6 +38,7 @@ Not targeted on purpose: Cyrillic duplicates (Google treats Serbian Latin/Cyrill
 
 - a58ec16 — keyword H1s on home/collections/clubs, factual club summaries + sibling club links, club titles with real from-price, Product JSON-LD for every priced model (availability only when buyable; never InStock), `/saveti` with 3 articles (Article + BreadcrumbList), IndexNow key.
 - 773d5f2 — GA4 (Consent Mode v2, official domain only), events: view_item, add_to_cart, remove_from_cart, begin_checkout, whatsapp_order, whatsapp_inquiry; `/privatnost`.
+- 2026-11-30 — /klubovi redesigned: sticky league bar (flag marks, not official league logos), search, compact club rows per league; every club and league link stays in the HTML.
 - Earlier: canonical www, host-based noindex for previews, sitemap, robots, llms.txt, Organization/WebSite/FAQPage, BreadcrumbList/CollectionPage/ItemList, OG per page, 194 old URLs preserved, old `/#/` links redirected.
 
 Deliberately not done: SearchAction (Google retired the sitelinks search box in 2024), Review/AggregateRating (no real reviews), brand/GTIN/MPN (unknown), Merchant Center feed (see §5).
@@ -50,7 +51,7 @@ Deliberately not done: SearchAction (Google retired the sitelinks search box in 
 - DNS records added for verification: TXT `google-site-verification=…` at apex, CNAME `e750c277…` → verify.bing.com at apex and under `www`, plus an explicit `www` CNAME → cname.vercel-dns-017.com (required: the `…​.www` record otherwise hides www from the zone wildcard — this caused a ~4 h resolution outage on 2026-11-30, fixed the same day).
 - AEO/GEO audit (best-aeo-skill, live): home 86/100, article 88/100, Arsenal club page 78/100 (before dateModified). Remaining suggestions not applied on purpose: FAQPage on non-FAQ pages, named author credentials (no real author), external citations for prices.
 
-## 5. Google Merchant Center — not set up (owner decision)
+## 5. Google Merchant Center — not set up (owner decision 2026-11-30: products are NOT officially licensed, so no Merchant Center / Shopping feed)
 
 The catalog consists of club and national-team kits sourced from a supplier, sold well below official retail prices, with no brand/GTIN data and no confirmation that they are official licensed products. Google Shopping's counterfeit-goods policy applies to products that copy brand logos of other companies; listing them risks product disapproval and **suspension of the Merchant account**. Free listings are therefore not recommended unless the owner can confirm the products are officially licensed. If confirmed, the feed can be generated from `.catalog/snapshot.json` (title, link, image, price in RSD, availability `backorder` only for buyable items).
 
