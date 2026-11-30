@@ -126,11 +126,14 @@ export function TeamCollection({ c, team }: { c: Catalog; team: CatalogTeam }) {
   );
 }
 
-export function collectionLd(name: string, description: string, path: string, crumbs: { name: string; href: string }[], items: { name: string; path: string }[]) {
+export function collectionLd(name: string, description: string, path: string, crumbs: { name: string; href: string }[], items: { name: string; path: string; updatedAt?: string | Date | null }[]) {
+  // Freshness: the newest product change in this collection (real data, not the build time).
+  const times = items.map((x) => (x.updatedAt ? new Date(x.updatedAt).getTime() : 0)).filter((t) => t > 0);
+  const dateModified = times.length ? new Date(Math.max(...times)).toISOString() : undefined;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", name, description, url: abs(path), isPartOf: { "@id": abs("/#website") } },
+      { "@type": "CollectionPage", name, description, url: abs(path), inLanguage: "sr-RS", isPartOf: { "@id": abs("/#website") }, ...(dateModified ? { dateModified } : {}) },
       { "@type": "BreadcrumbList", itemListElement: crumbs.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: abs(x.href) })) },
       ...(items.length ? [{ "@type": "ItemList", itemListElement: items.slice(0, 60).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: abs(x.path) })) }] : []),
     ],

@@ -49,7 +49,7 @@ export default async function ClubPage({ params }: Props) {
   const crumbs = [{ name: "Početna", href: "/" }, { name: "Klubovi", href: "/klubovi" }, { name: league.name, href: leaguePath(league.slug) }, { name: team.name, href: team.path }];
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026/27`, `Dresovi kluba ${team.name}, sezona 2026/27.`, team.path, crumbs, active.map((p) => ({ name: p.title, path: p.path })))) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(`${team.name} dresovi 2026/27`, `Dresovi kluba ${team.name}, sezona 2026/27.`, team.path, crumbs, active.map((p) => ({ name: p.title, path: p.path, updatedAt: p.updatedAt })))) }} />
       <CollectionHero eyebrow={`${league.name} · Sezona 2026/27`} title={team.name} kicker="dresovi 2026/27" lead={active.length ? clubSummary(c, team) : "Kolekcija sezone 2026/27 je u pripremi. Cene i fotografije objavljujemo kada dresovi budu dostupni."} theme={{ ...theme, word: "26/27" }} crumbs={crumbs} />
       <div className="shell py-14 md:py-20">
         {!active.length && (
