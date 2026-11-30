@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { openGraph } from "@/lib/og";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getCatalog, isBuyable, teamCards } from "@/lib/catalog";
@@ -16,7 +17,14 @@ import { FAQS } from "@/lib/content";
 import type { HangerItem } from "@/three/hangerStore";
 import heroManifest from "@/three/hero-manifest.json";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: openGraph(
+    "Fudbalski dresovi klubova i reprezentacija",
+    "Fudbalski dresovi reprezentacija za Svetsko prvenstvo 2026 i klupske kolekcije sezone 2026/27. Fan i Player verzija, Mystery Dres. Dostava širom Srbije.",
+    "/",
+  ),
+};
 
 export default async function Home() {
   const c = await getCatalog();

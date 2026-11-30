@@ -13,6 +13,12 @@ const config: NextConfig = {
   },
   async headers() {
     return [
+      // Any host other than the official domain (vercel.app preview, deployment URLs) is never indexed.
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: "(www\\.)?dreszakes\\.shop" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/(.*)",
         headers: [

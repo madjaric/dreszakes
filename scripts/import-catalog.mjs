@@ -197,6 +197,24 @@ for (const a of albums) {
   products.set(c.slug, entry);
 }
 
+// ── Manual products (photos the owner sent directly) ───────────────────────
+const MANUAL = path.join(ROOT, "catalog-import", "manual.json");
+const manualList = fs.existsSync(MANUAL) ? JSON.parse(fs.readFileSync(MANUAL, "utf8")).products ?? [] : [];
+for (const m of manualList) {
+  if (!LEAGUES[m.leagueSlug] || !KIT_SR[m.kit] || !VER[m.version]) { skipped.push({ title: m.title, why: "manual product has an unknown league, kit or version" }); continue; }
+  const files = m.photos.map((rel) => {
+    const file = path.join(ROOT, "catalog-import", rel);
+    const sha = fs.existsSync(file) ? createHash("sha256").update(fs.readFileSync(file)).digest("hex") : "missing";
+    // Owner photos are few and shown large: keep a higher WebP quality than the supplier bulk import.
+    return { file, sha, quality: 88 };
+  });
+  products.set(m.slug, {
+    slug: m.slug, teamSlug: slugify(m.teamName), teamName: m.teamName, leagueSlug: m.leagueSlug, kit: m.kit, version: m.version,
+    title: m.title, sizes: m.sizes ?? [], sources: [m.source ?? "manual"], files, manual: true, unconfirmed: m.unconfirmed ?? [],
+    variant: { goalkeeper: false, long: false, noSponsor: false, twoStars: false, pink: false, secondAway: false },
+  });
+}
+
 // ── Convert photos ─────────────────────────────────────────────────────────
 fs.mkdirSync(OUT_IMG, { recursive: true });
 const wanted = new Set();
@@ -217,7 +235,7 @@ for (const p of [...products.values()].sort((a, b) => a.slug.localeCompare(b.slu
     wanted.add(path.normalize(out));
     if (!fs.existsSync(out)) {
       fs.mkdirSync(path.dirname(out), { recursive: true });
-      await sharp(f.file).rotate().resize({ width: MAX_W, height: MAX_W, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toFile(out);
+      await sharp(f.file).rotate().resize({ width: MAX_W, height: MAX_W, fit: "inside", withoutEnlargement: true }).webp({ quality: f.quality ?? 80 }).toFile(out);
       converted++;
     }
     gallery.push(`/${rel}`);
@@ -264,6 +282,12 @@ L.push(`| Products with a gallery (2+ photos) | ${withGallery} |`);
 L.push(`| Duplicate photos dropped | ${dupPhotos.length} |`);
 L.push(`| Albums not imported | ${skipped.length} |`);
 L.push(`| Image output | ${(bytes / 1048576).toFixed(1)} MB WebP in \`public/catalog\` (max ${MAX_W}px) |`, "");
+const manualOut = manifest.filter((m) => products.get(m.slug)?.manual);
+if (manualOut.length) {
+  L.push("## Products added from owner photos (catalog-import/manual.json)", "");
+  for (const m of manualOut) L.push(`- \`${m.slug}\` · ${m.gallery.length} photos · still to confirm: ${products.get(m.slug).unconfirmed.join("; ") || "nothing"}`);
+  L.push("");
+}
 L.push("## Clubs and products", "");
 for (const [ls, clubs] of Object.entries(byLeague)) {
   L.push(`### ${LEAGUES[ls].name}`, "");

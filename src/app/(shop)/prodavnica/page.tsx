@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { openGraph } from "@/lib/og";
 import type { Metadata } from "next";
 import { getCatalog } from "@/lib/catalog";
 import { SIZE_ORDER } from "@/lib/format";
@@ -18,6 +19,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     title: "Svi fudbalski dresovi — prodavnica",
     description: "Svi fudbalski dresovi na jednom mestu: reprezentacije i klubovi, Fan i Player verzija, Mystery Dres. Filtriraj po timu, ligi, sezoni, veličini i ceni.",
     alternates: { canonical: "/prodavnica" },
+    openGraph: openGraph("Svi fudbalski dresovi — prodavnica", "Svi fudbalski dresovi na jednom mestu: reprezentacije i klubovi, Fan i Player verzija, Mystery Dres. Filtriraj po timu, ligi, sezoni, veličini i ceni.", "/prodavnica"),
     // Filtered and paginated views are not separate landing pages.
     ...(filtered ? { robots: { index: false, follow: true } } : {}),
   };

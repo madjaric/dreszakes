@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,12 +9,9 @@ import { useDialog } from "@/lib/use-dialog";
 
 export type NavItem = { label: string; href: string };
 
-export function Wordmark({ className = "" }: { className?: string }) {
-  return (
-    <span className={`display text-[1.55rem] leading-none tracking-[-0.01em] ${className}`}>
-      DRES<span className="text-lime">ZA</span>KEŠ
-    </span>
-  );
+/** The original Dres za Keš logo (white + red, transparent PNG from the first site), never redrawn. */
+export function Wordmark({ className = "h-10", alt = "", priority = false }: { className?: string; alt?: string; priority?: boolean }) {
+  return <Image src="/images/logo.png" width={367} height={181} alt={alt} priority={priority} sizes="160px" className={`w-auto select-none ${className}`} draggable={false} />;
 }
 
 export default function Header({ nav }: { nav: NavItem[] }) {
@@ -50,7 +48,7 @@ export default function Header({ nav }: { nav: NavItem[] }) {
     >
       <div className="shell flex h-full items-center gap-6">
         <Link href="/" aria-label="Dres za Keš — početna" className="flex h-11 shrink-0 items-center">
-          <Wordmark />
+          <Wordmark priority />
         </Link>
 
         <nav aria-label="Glavna navigacija" className="ml-6 hidden flex-1 items-center gap-7 lg:flex">

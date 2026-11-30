@@ -1,0 +1,21 @@
+{
+  "_help": "Products added from photos the owner sent directly (not from the supplier albums). Read by scripts/import-catalog.mjs on every run. Photos live in catalog-import/manual/, first photo = card image. Prices still come from overrides.json; sizes stay empty (= 'Veličine na upit') until confirmed. 'unconfirmed' lists what the owner still has to confirm.",
+  "products": [
+    {
+      "slug": "como-home-2627-fan",
+      "teamName": "Como",
+      "leagueSlug": "serie-a",
+      "kit": "home",
+      "version": "fan",
+      "title": "Como Domaći Dres 26/27 — Fan Version",
+      "sizes": [],
+      "photos": ["manual/como/como-home-front.jpg", "manual/como/como-home-detail.jpg"],
+      "source": "Owner photos 2026-11-30 (2 photos of the same shirt: flat front + collar/crest detail)",
+      "unconfirmed": [
+        "sizes (none sent → shown as 'Veličine na upit')",
+        "season 26/27 (assumed from the current club collection and the same design on the owner's hero rack)",
+        "Fan version (read from the AEROREADY label on the hem; the Player version would say HEAT.RDY)"
+      ]
+    }
+  ]
+}

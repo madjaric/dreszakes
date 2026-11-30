@@ -13,7 +13,7 @@ export default function Footer({ leagues, settings }: { leagues: CatalogLeague[]
     <footer className="border-t border-line bg-coal pb-[calc(60px+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Wordmark className="text-[2.2rem]" />
+          <Link href="/" aria-label="Dres za Keš — početna" className="inline-block"><Wordmark className="h-16" alt="Dres za Keš" /></Link>
           <p className="mt-5 max-w-xs text-sm text-steel">
             Fudbalski dresovi reprezentacija i klubova. Poručivanje se potvrđuje putem WhatsApp-a. {settings.deliveryText}.
           </p>

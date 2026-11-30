@@ -1,5 +1,8 @@
 export const SITE_URL = "https://www.dreszakes.shop";
 export const SITE_NAME = "Dres za Keš";
+/** Hosts that serve the official, indexable site. Everything else (Vercel preview URLs, localhost) is noindex. */
+export const CANONICAL_HOSTS = ["www.dreszakes.shop", "dreszakes.shop"];
+export const isCanonicalHost = (host: string | null | undefined) => !!host && CANONICAL_HOSTS.includes(host.split(":")[0].toLowerCase());
 
 /** World Cup product URLs are preserved 1:1 from the previous site: /world-cup/<slug>. */
 export function productPath(kind: "jersey" | "mystery", teamKind: "club" | "national" | null, slug: string) {

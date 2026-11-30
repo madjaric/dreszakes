@@ -1,7 +1,7 @@
 # Catalog import report — club collections 26/27
 
 Source: `C:/Users/madja/Downloads/zapi-img/SoccerShop1688_26-27_ALL_CLUBS_DEDUP/SoccerShop1688_26-27_GlobalPages_fixed/DRESZAKES_2627` (downloader database `progress.sqlite3`)
-Manifest version: `97d5c8f40ca6`
+Manifest version: `ceaf1753db37`
 
 ## Totals
 
@@ -10,14 +10,18 @@ Manifest version: `97d5c8f40ca6`
 | Albums in the downloader database | 4004 |
 | Albums the downloader filtered out before download | 3712 (excluded keyword 2394, kit not uniquely Home/Away/Third 102, not 26/27 1216) |
 | Albums discovered for import | 292 |
-| Albums imported | 272 |
-| Products created | 269 |
-| Clubs | 67 |
-| Unique photographs | 1101 |
-| Products with a gallery (2+ photos) | 269 |
+| Albums imported | 273 |
+| Products created | 270 |
+| Clubs | 68 |
+| Unique photographs | 1103 |
+| Products with a gallery (2+ photos) | 270 |
 | Duplicate photos dropped | 0 |
 | Albums not imported | 20 |
-| Image output | 158.0 MB WebP in `public/catalog` (max 1400px) |
+| Image output | 158.6 MB WebP in `public/catalog` (max 1400px) |
+
+## Products added from owner photos (catalog-import/manual.json)
+
+- `como-home-2627-fan` · 2 photos · still to confirm: sizes (none sent → shown as 'Veličine na upit'); season 26/27 (assumed from the current club collection and the same design on the owner's hero rack); Fan version (read from the AEROREADY label on the hem; the Player version would say HEAT.RDY)
 
 ## Clubs and products
 
@@ -59,6 +63,8 @@ Manifest version: `97d5c8f40ca6`
   - `as-roma-away-2627-fan` · 4 photos · sizes: unknown · price: 4200
   - `as-roma-home-2627-fan` · 4 photos · sizes: unknown · price: 4200
   - `as-roma-third-2627-fan` · 4 photos · sizes: unknown · price: 4200
+- **Como** — 1 product
+  - `como-home-2627-fan` · 2 photos · sizes: unknown · price: 4200
 - **Inter** — 2 products
   - `inter-home-2627-fan` · 4 photos · sizes: S M L XL XXL 3XL 4XL · price: 4200
   - `inter-home-2627-player` · 3 photos · sizes: S M L XL XXL · price: 4500
@@ -421,8 +427,8 @@ Manifest version: `97d5c8f40ca6`
 ## Missing or ambiguous data — needs manual input
 
 - **Prices** come from `catalog-import/overrides.json` (set by the owner), not from the source: {"fan":4200,"player":4500} RSD by version.
-- **Purchasable now: 126 of 269 products** (price and sizes both known). The other 143 show their price but are ordered by WhatsApp inquiry until their sizes are confirmed.
-- **Sizes: 143 products have no size information.** Only album titles that state a range (e.g. “S-4XL”) carry sizes; 126 products have them. Add confirmed sizes under `sizes` in `catalog-import/overrides.json`.
+- **Purchasable now: 126 of 270 products** (price and sizes both known). The other 144 show their price but are ordered by WhatsApp inquiry until their sizes are confirmed.
+- **Sizes: 144 products have no size information.** Only album titles that state a range (e.g. “S-4XL”) carry sizes; 126 products have them. Add confirmed sizes under `sizes` in `catalog-import/overrides.json`.
   - `aberdeen-away-2627-fan`
   - `aberdeen-home-2627-fan`
   - `afc-richmond-home-2627-fan`
@@ -476,6 +482,7 @@ Manifest version: `97d5c8f40ca6`
   - `chelsea-away-2627-fan-golmanski`
   - `chelsea-home-2627-fan-dugi-rukav`
   - `chelsea-third-2627-fan`
+  - `como-home-2627-fan`
   - `crystal-palace-away-2627-player`
   - `crystal-palace-home-2627-player`
   - `crystal-palace-third-2627-player`

@@ -1,5 +1,5 @@
 {
- "version": "97d5c8f40ca6",
+ "version": "ceaf1753db37",
  "season": "2026/27",
  "leagues": {
   "premier-league": {
@@ -3332,6 +3332,33 @@
    ],
    "sources": [
     "26/27 Chelsea Third Player Version Soccer Jersey S-XXL"
+   ],
+   "variant": {
+    "goalkeeper": false,
+    "long": false,
+    "noSponsor": false,
+    "twoStars": false,
+    "pink": false,
+    "secondAway": false
+   }
+  },
+  {
+   "slug": "como-home-2627-fan",
+   "teamSlug": "como",
+   "teamName": "Como",
+   "leagueSlug": "serie-a",
+   "kit": "home",
+   "version": "fan",
+   "title": "Como Domaći Dres 26/27 — Fan Version",
+   "sizes": [],
+   "sizesKnown": false,
+   "price": 4200,
+   "gallery": [
+    "/catalog/como/como-home-2627-fan/01-303c46cd.webp",
+    "/catalog/como/como-home-2627-fan/02-5b6d4ac5.webp"
+   ],
+   "sources": [
+    "Owner photos 2026-11-30 (2 photos of the same shirt: flat front + collar/crest detail)"
    ],
    "variant": {
     "goalkeeper": false,

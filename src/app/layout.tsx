@@ -57,7 +57,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="sr-Latn" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${serif.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* The previous site used hash routes (/#/world-cup/<slug>); old shared links land on the same clean URL. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');(function(h){if(h.indexOf('#/')===0){var p=h.slice(1).replace(/\\/+$/,'')||'/';location.replace(p)}})(location.hash)" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
       </head>
       <body>{children}</body>
