@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import LeagueMark from "./LeagueMark";
+import cutouts from "@/data/cutouts.json";
 import type { Catalog } from "@/lib/catalog";
 import { teamCards } from "@/lib/catalog";
 import { KIT_LABEL, STATUS_LABEL, rsd, seasonShort } from "@/lib/format";
@@ -33,18 +34,23 @@ export const LEAGUE_THEMES: Record<string, Theme> = {
 export const themeOf = (key: string) => LEAGUE_THEMES[key] ?? LEAGUE_THEMES.default;
 
 type Product = Catalog["products"][number];
-export type HeroShot = { src: string; alt: string };
+export type HeroShot = { src: string; w: number; h: number; alt: string };
+const CUTOUTS = cutouts as Record<string, { src: string; w: number; h: number }>;
 
-/** Up to `n` real product photos for a collection hero: buyable home Fan kits first, one per `key` (team or kit). */
+/**
+ * Up to `n` jersey shots for a collection hero: buyable home Fan kits first, one per `key` (team or kit).
+ * Uses the background-free versions from scripts/build-cutouts.mjs, so the studio backdrop never
+ * clashes with the dark page; products without a cut-out are skipped.
+ */
 export function heroShots(products: Product[], key: (p: Product) => string, n = 3): HeroShot[] {
   const score = (p: Product) => (p.status === "active" ? 0 : 2) + (p.kitType === "home" ? 0 : 1) + (p.version === "fan" ? 0 : 0.5);
   const seen = new Set<string>();
   const out: HeroShot[] = [];
-  for (const p of products.filter((x) => x.status !== "draft" && x.images.front).sort((a, b) => score(a) - score(b))) {
+  for (const p of products.filter((x) => x.status !== "draft" && CUTOUTS[x.slug]).sort((a, b) => score(a) - score(b))) {
     const k = key(p);
     if (seen.has(k)) continue;
     seen.add(k);
-    out.push({ src: p.images.front!, alt: p.title });
+    out.push({ ...CUTOUTS[p.slug], alt: p.title });
     if (out.length === n) break;
   }
   return out;
@@ -84,9 +90,9 @@ export function CollectionHero({ eyebrow, title, kicker, lead, theme, crumbs, st
   eyebrow: string; title: string; kicker?: string; lead?: string | null; theme: Theme; crumbs: { name: string; href: string }[]; stats?: { k: string; v: string }[];
   mark?: string | null; shots?: HeroShot[]; prices?: { fan: number | null; player: number | null }; waHref?: string | null; cta?: { href: string; label: string };
 }) {
-  const pics = shots.slice(0, 3);
-  // The first (best) shot sits in front; the other two fan out behind it.
-  const pos = ["z-20 left-1/2 top-[3%] w-[46%] -translate-x-1/2", "z-10 left-[1%] top-[13%] w-[38%] -rotate-[7deg]", "z-10 right-[1%] top-[13%] w-[38%] rotate-[7deg]"];
+  // The best shot stands in the middle, the others flank it slightly smaller and further back.
+  const [main, ...rest] = shots.slice(0, 3);
+  const row = main ? [rest[0], main, rest[1]].filter(Boolean) : [];
   const tile = "border border-line bg-white/[0.03] px-3.5 py-2.5 sm:px-4";
   return (
     <header className="relative overflow-hidden border-b border-line pt-[var(--header-h)]" style={{ "--accent": theme.accent } as React.CSSProperties}>
@@ -148,13 +154,21 @@ export function CollectionHero({ eyebrow, title, kicker, lead, theme, crumbs, st
           </ul>
         </div>
 
-        {pics.length > 0 && (
-          <div className="relative hidden aspect-[5/4] w-full lg:block" aria-hidden>
-            {pics.map((s, i) => (
-              <div key={s.src} className={`absolute aspect-[4/5] overflow-hidden border border-line bg-coal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] ${pos[pics.length === 1 ? 0 : i]}`}>
-                <Image src={s.src} alt="" fill sizes="(max-width: 1680px) 22vw, 360px" className="object-cover" />
-              </div>
-            ))}
+        {row.length > 0 && (
+          <div className="relative hidden aspect-[16/10] max-h-[560px] w-full items-end justify-center lg:flex" aria-hidden>
+            {/* Spotlight behind and a soft floor shadow under the mannequins. */}
+            <div className="pointer-events-none absolute left-1/2 top-[6%] h-[80%] w-[70%] -translate-x-1/2 rounded-full opacity-[0.16] blur-[70px]" style={{ background: theme.accent }} />
+            <div className="pointer-events-none absolute bottom-[1%] left-1/2 h-[7%] w-[86%] -translate-x-1/2 rounded-[50%] bg-black/70 blur-xl" />
+            {row.map((s, i) => {
+              const isMain = s === main;
+              // Side shots tuck in behind the main one, so three mannequins fit the column width.
+              const tuck = isMain ? "z-20" : i === 0 ? "z-10 -mr-[11%]" : "z-10 -ml-[11%]";
+              return (
+                <div key={s.src} className={`relative flex items-end ${tuck}`} style={{ height: isMain ? "100%" : "78%" }}>
+                  <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(max-width: 1680px) 28vw, 460px" className={`h-full w-auto max-w-none object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)] ${isMain ? "" : "brightness-[0.82]"}`} />
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
