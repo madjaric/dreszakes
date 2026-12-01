@@ -66,7 +66,7 @@ export async function syncClubCatalog(db: Db) {
         title: p.title,
         sort,
         price: row.price ?? p.price,
-        sizes: row.sizes?.length ? row.sizes : p.sizes,
+        sizes: p.sizes.length ? p.sizes : row.sizes,
         status: row.status === "active" ? "active" : buyable || (row.price != null && (row.sizes?.length ?? 0) > 0) ? "active" : "coming_soon",
         updatedAt: new Date(),
       }).where(eq(products.id, row.id));

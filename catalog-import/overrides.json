@@ -9,6 +9,25 @@
   },
   "sizes": {
     "default": [],
+    "byVersion": {
+      "fan": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "player": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    "_byVersionNote": "Owner confirmed 2026-12-01: every Fan version is available S–4XL and every Player version S–2XL (XXL); no XS. Overrides sizes read from album titles.",
     "bySlug": {}
   }
 }

@@ -1,5 +1,5 @@
 {
- "version": "ceaf1753db37",
+ "version": "92544f97b788",
  "season": "2026/27",
  "leagues": {
   "premier-league": {
@@ -57,7 +57,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Aberdeen Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -84,7 +92,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Aberdeen Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -188,7 +204,9 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL",
+    "4XL"
    ],
    "sizesKnown": true,
    "price": 4200,
@@ -218,7 +236,15 @@
    "kit": "home",
    "version": "fan",
    "title": "AFC Richmond Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -510,7 +536,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Arsenal Golmanski Dres (gostujući) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -786,7 +820,15 @@
    "kit": "away",
    "version": "fan",
    "title": "AS Roma Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -815,7 +857,15 @@
    "kit": "home",
    "version": "fan",
    "title": "AS Roma Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -844,7 +894,15 @@
    "kit": "third",
    "version": "fan",
    "title": "AS Roma Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -911,7 +969,13 @@
    "kit": "away",
    "version": "player",
    "title": "Aston Villa Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -945,7 +1009,9 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL",
+    "4XL"
    ],
    "sizesKnown": true,
    "price": 4200,
@@ -979,7 +1045,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Aston Villa Domaći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1008,7 +1082,13 @@
    "kit": "home",
    "version": "player",
    "title": "Aston Villa Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1040,8 +1120,7 @@
     "M",
     "L",
     "XL",
-    "XXL",
-    "3XL"
+    "XXL"
    ],
    "sizesKnown": true,
    "price": 4500,
@@ -1069,7 +1148,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Aston Villa Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1098,7 +1185,13 @@
    "kit": "third",
    "version": "player",
    "title": "Aston Villa Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1239,7 +1332,13 @@
    "kit": "away",
    "version": "player",
    "title": "Atletico Madrid Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1269,7 +1368,13 @@
    "kit": "away",
    "version": "player",
    "title": "Atletico Madrid Gostujući Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1299,7 +1404,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Atletico Madrid Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1328,7 +1441,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Atletico Madrid Domaći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1357,7 +1478,13 @@
    "kit": "home",
    "version": "player",
    "title": "Atletico Madrid Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1387,7 +1514,13 @@
    "kit": "home",
    "version": "player",
    "title": "Atletico Madrid Domaći Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1417,7 +1550,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Atletico Madrid Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1446,7 +1587,13 @@
    "kit": "third",
    "version": "player",
    "title": "Atletico Madrid Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1633,7 +1780,13 @@
    "kit": "away",
    "version": "player",
    "title": "Barcelona Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1663,7 +1816,13 @@
    "kit": "away",
    "version": "player",
    "title": "Barcelona Gostujući Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1733,7 +1892,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Barcelona Domaći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1801,7 +1968,13 @@
    "kit": "home",
    "version": "player",
    "title": "Barcelona Domaći Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1831,7 +2004,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Barcelona Treći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1860,7 +2041,13 @@
    "kit": "third",
    "version": "player",
    "title": "Barcelona Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1890,7 +2077,13 @@
    "kit": "third",
    "version": "player",
    "title": "Barcelona Treći Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -1920,7 +2113,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Bayern Munich Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -1984,7 +2185,13 @@
    "kit": "away",
    "version": "player",
    "title": "Bayern Munich Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2046,7 +2253,13 @@
    "kit": "home",
    "version": "player",
    "title": "Bayern Munich Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2073,7 +2286,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Birmingham City Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2100,7 +2321,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Birmingham City Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2127,7 +2356,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Blackburn Rovers Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2154,7 +2391,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Blackburn Rovers Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2181,7 +2426,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Blackburn Rovers Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2245,7 +2498,13 @@
    "kit": "away",
    "version": "player",
    "title": "Borussia Dortmund Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2351,7 +2610,13 @@
    "kit": "home",
    "version": "player",
    "title": "Borussia Dortmund Domaći Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2380,7 +2645,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Borussia Dortmund Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2446,7 +2719,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Bournemouth Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2473,7 +2754,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Bournemouth Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2500,7 +2789,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Bournemouth Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2527,7 +2824,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Brighton Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2556,7 +2861,13 @@
    "kit": "away",
    "version": "player",
    "title": "Brighton Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2586,7 +2897,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Brighton Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2615,7 +2934,13 @@
    "kit": "home",
    "version": "player",
    "title": "Brighton Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2645,7 +2970,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Brighton Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2674,7 +3007,13 @@
    "kit": "third",
    "version": "player",
    "title": "Brighton Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -2704,7 +3043,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Burnley Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -2995,7 +3342,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Celtic Golmanski Dres (treći) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3022,7 +3377,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Celtic Golmanski Dres (treći) 26/27 — Fan Version · roze",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3089,7 +3452,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Chelsea Golmanski Dres (gostujući) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3184,7 +3555,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Chelsea Domaći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3287,7 +3666,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Chelsea Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3350,7 +3737,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Como Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3526,7 +3921,13 @@
    "kit": "away",
    "version": "player",
    "title": "Crystal Palace Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -3590,7 +3991,13 @@
    "kit": "home",
    "version": "player",
    "title": "Crystal Palace Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -3619,7 +4026,13 @@
    "kit": "third",
    "version": "player",
    "title": "Crystal Palace Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -3684,7 +4097,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Derby County Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3716,7 +4137,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Everton Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3745,7 +4174,13 @@
    "kit": "away",
    "version": "player",
    "title": "Everton Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -3774,7 +4209,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Everton Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3803,7 +4246,13 @@
    "kit": "home",
    "version": "player",
    "title": "Everton Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -3830,7 +4279,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Everton Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3857,7 +4314,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Fenerbahçe Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3886,7 +4351,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Fenerbahçe Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3915,7 +4388,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Fulham Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -3942,7 +4423,13 @@
    "kit": "away",
    "version": "player",
    "title": "Fulham Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -3972,7 +4459,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Fulham Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4001,7 +4496,13 @@
    "kit": "home",
    "version": "player",
    "title": "Fulham Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -4031,7 +4532,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Fulham Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4060,7 +4569,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Heart of Midlothian Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4087,7 +4604,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Heart of Midlothian Golmanski Dres (gostujući) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4114,7 +4639,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Heart of Midlothian Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4141,7 +4674,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Heart of Midlothian Golmanski Dres (domaći) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4168,7 +4709,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Heart of Midlothian Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4195,7 +4744,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Heart of Midlothian Golmanski Dres (treći) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4516,7 +5073,13 @@
    "kit": "away",
    "version": "player",
    "title": "Leeds United Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -4578,7 +5141,13 @@
    "kit": "home",
    "version": "player",
    "title": "Leeds United Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -4605,7 +5174,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Leeds United Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4632,7 +5209,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Leicester City Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4661,7 +5246,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Leicester City Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4691,7 +5284,13 @@
    "kit": "home",
    "version": "player",
    "title": "Leicester City Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -4726,7 +5325,9 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL",
+    "4XL"
    ],
    "sizesKnown": true,
    "price": 4200,
@@ -4795,7 +5396,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Liverpool Gostujući Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4824,7 +5433,13 @@
    "kit": "away",
    "version": "player",
    "title": "Liverpool Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -4851,7 +5466,13 @@
    "kit": "away",
    "version": "player",
    "title": "Liverpool Gostujući Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -4921,7 +5542,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Liverpool Domaći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -4990,9 +5619,7 @@
     "M",
     "L",
     "XL",
-    "XXL",
-    "3XL",
-    "4XL"
+    "XXL"
    ],
    "sizesKnown": true,
    "price": 4500,
@@ -5025,7 +5652,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Liverpool Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5054,7 +5689,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Liverpool Treći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5083,7 +5726,13 @@
    "kit": "third",
    "version": "player",
    "title": "Liverpool Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -5114,7 +5763,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Lyon Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5141,7 +5798,13 @@
    "kit": "away",
    "version": "player",
    "title": "Lyon Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -5206,7 +5869,13 @@
    "kit": "home",
    "version": "player",
    "title": "Lyon Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -5236,7 +5905,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Lyon Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5263,7 +5940,13 @@
    "kit": "third",
    "version": "player",
    "title": "Lyon Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -5370,7 +6053,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Manchester City Gostujući Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5473,7 +6164,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Manchester City Domaći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5579,7 +6278,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Manchester City Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5608,7 +6315,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Manchester City Treći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -5639,7 +6354,13 @@
    "kit": "third",
    "version": "player",
    "title": "Manchester City Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -5703,7 +6424,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Manchester United Gostujući Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6072,7 +6801,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Marseille Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6099,7 +6836,13 @@
    "kit": "away",
    "version": "player",
    "title": "Marseille Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -6202,7 +6945,13 @@
    "kit": "home",
    "version": "player",
    "title": "Marseille Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -6239,7 +6988,9 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL",
+    "4XL"
    ],
    "sizesKnown": true,
    "price": 4200,
@@ -6309,7 +7060,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Newcastle United Gostujući Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6336,7 +7095,13 @@
    "kit": "away",
    "version": "player",
    "title": "Newcastle United Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -6475,7 +7240,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Newcastle United Treći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6502,7 +7275,13 @@
    "kit": "third",
    "version": "player",
    "title": "Newcastle United Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -6532,7 +7311,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Nottingham Forest Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6561,7 +7348,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Nottingham Forest Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6590,7 +7385,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Nottingham Forest Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6792,7 +7595,13 @@
    "kit": "away",
    "version": "player",
    "title": "PSG Gostujući Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -6852,7 +7661,15 @@
    "kit": "home",
    "version": "fan",
    "title": "PSG Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -6879,7 +7696,15 @@
    "kit": "home",
    "version": "fan",
    "title": "PSG Domaći Dres 26/27 — Fan Version · sa dve zvezdice",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -7096,7 +7921,13 @@
    "kit": "home",
    "version": "player",
    "title": "Rangers Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -7202,7 +8033,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Real Betis Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -7305,7 +8144,13 @@
    "kit": "home",
    "version": "player",
    "title": "Real Betis Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -7370,7 +8215,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Real Madrid Gostujući Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -7399,7 +8252,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Real Madrid Golmanski Dres (gostujući) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -7613,7 +8474,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Real Madrid Treći Dres 26/27 — Fan Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -7908,7 +8777,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Sheffield United Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -7972,7 +8849,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Sheffield United Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8001,7 +8886,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Southampton Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8030,7 +8923,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Southampton Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8061,7 +8962,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Southampton Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8128,7 +9037,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Sunderland Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8192,7 +9109,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Tottenham Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8221,7 +9146,13 @@
    "kit": "away",
    "version": "player",
    "title": "Tottenham Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8248,7 +9179,13 @@
    "kit": "away",
    "version": "player",
    "title": "Tottenham Gostujući Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8275,7 +9212,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Tottenham Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8304,7 +9249,13 @@
    "kit": "home",
    "version": "player",
    "title": "Tottenham Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8331,7 +9282,13 @@
    "kit": "home",
    "version": "player",
    "title": "Tottenham Domaći Dres 26/27 — Player Version · dugi rukav",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8358,7 +9315,13 @@
    "kit": "third",
    "version": "player",
    "title": "Tottenham Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8496,7 +9459,15 @@
    "kit": "away",
    "version": "fan",
    "title": "West Ham Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8523,7 +9494,13 @@
    "kit": "away",
    "version": "player",
    "title": "West Ham Gostujući Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8553,7 +9530,15 @@
    "kit": "home",
    "version": "fan",
    "title": "West Ham Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8582,7 +9567,13 @@
    "kit": "home",
    "version": "player",
    "title": "West Ham Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8612,7 +9603,13 @@
    "kit": "third",
    "version": "player",
    "title": "West Ham Treći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8642,7 +9639,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Wolverhampton Wanderers Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8671,7 +9676,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Wolverhampton Wanderers Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8700,7 +9713,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Wolverhampton Wanderers Golmanski Dres (domaći) 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8727,7 +9748,13 @@
    "kit": "home",
    "version": "player",
    "title": "Wolverhampton Wanderers Domaći Dres 26/27 — Player Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
    "sizesKnown": false,
    "price": 4500,
    "gallery": [
@@ -8757,7 +9784,15 @@
    "kit": "away",
    "version": "fan",
    "title": "Wrexham Gostujući Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8784,7 +9819,15 @@
    "kit": "home",
    "version": "fan",
    "title": "Wrexham Domaći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [
@@ -8811,7 +9854,15 @@
    "kit": "third",
    "version": "fan",
    "title": "Wrexham Treći Dres 26/27 — Fan Version",
-   "sizes": [],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
    "sizesKnown": false,
    "price": 4200,
    "gallery": [

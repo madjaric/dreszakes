@@ -340,4 +340,7 @@ export const WC_TEAMS = [
   },
 ];
 
-export const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+/** Owner rule (2026-12-01): Fan S–4XL, Player S–2XL; no XS anywhere. */
+export const FAN_SIZES = ["S", "M", "L", "XL", "XXL", "3XL", "4XL"];
+export const PLAYER_SIZES = ["S", "M", "L", "XL", "XXL"];
+export const MYSTERY_SIZES = ["S", "M", "L", "XL", "XXL"];

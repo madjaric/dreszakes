@@ -175,7 +175,8 @@ const albums = db.prepare("select url,title,status,reason,league,club,kit,versio
 const imagesOf = db.prepare("select path,sha256 from images where album_url=? and status='ok' order by path");
 const overrides = fs.existsSync(OVERRIDES) ? JSON.parse(fs.readFileSync(OVERRIDES, "utf8")) : {};
 const priceFor = (p) => overrides.prices?.bySlug?.[p.slug] ?? overrides.prices?.byVersion?.[p.version] ?? null;
-const sizesFor = (p) => overrides.sizes?.bySlug?.[p.slug] ?? (p.sizes.length ? p.sizes : (overrides.sizes?.default ?? []));
+// Order: per-product override, owner rule per version (confirmed for every model), sizes stated by the source album, default.
+const sizesFor = (p) => overrides.sizes?.bySlug?.[p.slug] ?? overrides.sizes?.byVersion?.[p.version] ?? (p.sizes.length ? p.sizes : (overrides.sizes?.default ?? []));
 
 const products = new Map();
 const skipped = [];

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { WC_TEAMS, SIZES } from "@seed/teams";
+import { WC_TEAMS, FAN_SIZES, PLAYER_SIZES, MYSTERY_SIZES } from "@seed/teams";
 import { KIT_IMAGES } from "@seed/kitImages";
 import { CLUB_LEAGUES, CLUB_SEASON, slugify } from "@seed/clubs";
 import { leagues, products, settings, teams, type KitType, type Version } from "./schema";
@@ -89,7 +89,7 @@ export async function seedIfEmpty(db: Db) {
           description: (type === "home" ? t.descHome : t.descAway) + VERSION_SENTENCE[version],
           price: version === "fan" ? FAN_PRICE : PLAYER_PRICE,
           status: "active" as const,
-          sizes: [...SIZES],
+          sizes: [...(version === "fan" ? FAN_SIZES : PLAYER_SIZES)],
           personalization: true,
           images: { front: KIT_IMAGES[t.id]?.[type] ?? null },
           seoTitle,
@@ -112,7 +112,7 @@ export async function seedIfEmpty(db: Db) {
     description: "Nasumični fudbalski dres iz naše kolekcije. Nikad ne znaš šta dobijaš.",
     price: MYSTERY_PRICE,
     status: "active",
-    sizes: [...SIZES],
+    sizes: [...MYSTERY_SIZES],
     personalization: false,
     images: {},
     seoTitle: "Mystery Dres — dres iznenađenja | Dres za Keš",

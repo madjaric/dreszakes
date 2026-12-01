@@ -10,7 +10,7 @@ export const STATUS_LABEL: Record<ProductStatus, string> = {
   coming_soon: "Uskoro",
 };
 
-export const ALL_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+export const ALL_SIZES = ["S", "M", "L", "XL", "XXL", "3XL", "4XL"];
 /** Every size the catalog can contain, in order. Sizes above XXL are shown only where a product has them. */
 export const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
 /** A product's own sizes in display order. Only sizes the product actually has are ever shown. */

@@ -67,7 +67,7 @@ The catalog consists of club and national-team kits sourced from a supplier, sol
 ## 7. Next priorities
 
 1. After 7–14 days: Search Console → Pages report (indexed vs discovered), Performance (queries, CTR), Core Web Vitals field data.
-2. Add sizes for the 143 "na upit" models → they become buyable and eligible for full Product markup.
+2. Done 2026-12-01: owner confirmed sizes for every model (Fan S–4XL, Player S–2XL, no XS) — all 270 club and 192 national-team models are buyable and carry full Product markup.
 3. One article per month only where there is real demand (e.g. "Novi dresovi sezone 2026/27 — pregled po ligama" when the catalog has full coverage).
 4. Club pages: add real, owner-supplied photos where only supplier photos exist; consider short owner-written notes per top club (no invented specs).
 5. Re-run `/seo audit` + best-aeo-skill monthly; compare against the benchmark below.
