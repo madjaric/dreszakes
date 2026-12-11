@@ -6,6 +6,7 @@ import { SIZE_ORDER } from "@/lib/format";
 import { fold } from "@/lib/search";
 import { toCard, type CatalogProduct } from "@/lib/types";
 import ProductCard from "@/components/ProductCard";
+import { POPULAR_CLUBS } from "@/lib/club-seo";
 import ShopFilters, { type FilterOptions } from "@/components/collection/ShopFilters";
 
 const PER_PAGE = 24;
@@ -16,10 +17,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   const filtered = Object.keys(sp).length > 0;
   return {
-    title: "Svi fudbalski dresovi — prodavnica",
+    title: "Fudbalski dresovi 2026/27 — klubovi i reprezentacije",
     description: "Svi fudbalski dresovi na jednom mestu: reprezentacije i klubovi, Fan i Player verzija, Mystery Dres. Filtriraj po timu, ligi, sezoni, veličini i ceni.",
     alternates: { canonical: "/prodavnica" },
-    openGraph: openGraph("Svi fudbalski dresovi — prodavnica", "Svi fudbalski dresovi na jednom mestu: reprezentacije i klubovi, Fan i Player verzija, Mystery Dres. Filtriraj po timu, ligi, sezoni, veličini i ceni.", "/prodavnica"),
+    openGraph: openGraph("Fudbalski dresovi 2026/27 — klubovi i reprezentacije", "Svi fudbalski dresovi na jednom mestu: reprezentacije i klubovi, Fan i Player verzija, Mystery Dres. Filtriraj po timu, ligi, sezoni, veličini i ceni.", "/prodavnica"),
     // Filtered and paginated views are not separate landing pages.
     ...(filtered ? { robots: { index: false, follow: true } } : {}),
   };
@@ -72,6 +73,9 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const page = Math.min(f.page, pages);
   const slice = list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(toCard);
 
+  const popular = POPULAR_CLUBS.map((slug) => c.teams.find((t) => t.slug === slug)).filter((t): t is NonNullable<typeof t> => !!t && all.some((p) => p.teamSlug === t.slug)).slice(0, 6);
+  const kits = all.filter((p) => p.teamSlug);
+  const kitPrices = kits.map((p) => p.price).filter((x): x is number => x != null);
   const priceList = all.map((p) => p.price).filter((x): x is number => x != null);
   const options: FilterOptions = {
     leagues: c.leagues.filter((l) => all.some((p) => p.leagueSlug === l.slug)).map((l) => ({ v: l.slug, l: l.name })),
@@ -101,7 +105,15 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <div className="shell pb-24 pt-[calc(var(--header-h)+32px)]">
       <p className="eyebrow">Prodavnica</p>
-      <h1 className="display display-lg mt-3">{f.q ? <>Rezultati: <span className="text-lime">{f.q}</span></> : "Svi dresovi"}</h1>
+      <h1 className="display display-lg mt-3">{f.q ? <>Rezultati: <span className="text-lime">{f.q}</span></> : "Fudbalski dresovi"}</h1>
+      {!Object.keys(sp).length && (
+        <p className="mt-4 max-w-[70ch] text-silver">
+          {kits.length} modela dresova klubova i reprezentacija{kitPrices.length ? `, od ${Math.min(...kitPrices).toLocaleString("sr-RS")} RSD` : ""}, u Fan i Player verziji. Najtraženiji:{" "}
+          {popular.map((t, i) => (
+            <span key={t.path}>{i > 0 && ", "}<Link href={t.path} className="link-underline text-chalk">{t.name} dres</Link></span>
+          ))}.
+        </p>
+      )}
       <ShopFilters options={options} total={list.length} />
 
       {slice.length ? (

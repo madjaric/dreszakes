@@ -4,7 +4,7 @@ import LeagueMark from "./LeagueMark";
 import cutouts from "@/data/cutouts.json";
 import type { Catalog } from "@/lib/catalog";
 import { teamCards } from "@/lib/catalog";
-import { KIT_LABEL, STATUS_LABEL, rsd, seasonShort } from "@/lib/format";
+import { KIT_LABEL, STATUS_LABEL, rsd, seasonShort, sizeRange } from "@/lib/format";
 
 const teamStatus = (status: "active" | "coming_soon" | "draft", hasPhoto: boolean) => (status === "coming_soon" && hasPhoto ? "Cena na upit" : STATUS_LABEL[status]);
 import { abs, leaguePath } from "@/lib/paths";
@@ -287,5 +287,80 @@ export function SiblingClubs({ c, team, leagueName }: { c: Catalog; team: Catalo
         ))}
       </ul>
     </nav>
+  );
+}
+
+/**
+ * "Kupovina" block under a club's collection: every live model with its real price and sizes, plus
+ * questions people search for (price, sizes, Fan vs Player, ordering). Facts come only from the catalog
+ * and site settings. Returns the visible FAQ so the page can emit matching FAQPage JSON-LD.
+ */
+export function clubFaq(c: Catalog, team: CatalogTeam, forms?: { gen: string; poss: string }) {
+  const live = c.products.filter((p) => p.teamSlug === team.slug && p.status !== "draft");
+  if (!live.length) return [];
+  const min = (v: string) => { const ps = live.filter((p) => p.version === v && p.price != null).map((p) => p.price!); return ps.length ? Math.min(...ps) : null; };
+  const fan = min("fan"), player = min("player");
+  const uniform = (["fan", "player"] as const).every((v) => new Set(live.filter((p) => p.version === v && p.price != null).map((p) => p.price)).size <= 1);
+  const sizesOf = (v: string) => { const s = live.filter((p) => p.version === v).flatMap((p) => p.sizes); return s.length ? sizeRange(s) : null; };
+  const fanS = sizesOf("fan"), playerS = sizesOf("player");
+  const priceQ = forms ? `dres ${forms.gen}` : `${team.name} dres`;
+  const poss = forms ? `${forms.poss} dres` : `${team.name} dres`;
+  const long = live.some((p) => /dugi rukav/i.test(p.title));
+  const gk = live.some((p) => /golmanski/i.test(p.title));
+  const faq: { q: string; a: string }[] = [];
+  if (fan != null || player != null)
+    faq.push({ q: `Koliko košta ${priceQ}?`, a: `${team.name} dres za sezonu 2026/27 košta ${uniform ? "" : "od "}${[fan != null && `${rsd(fan)} u Fan verziji`, player != null && `${rsd(player)} u Player verziji`].filter(Boolean).join(", a ")}.${uniform ? ` Cena je ista za sve veličine${long ? ", i za kratke i za duge rukave" : ""}.` : ""}` });
+  if (fanS || playerS)
+    faq.push({ q: `Koje veličine ima ${poss}?`, a: [fanS && `Fan verzija: ${fanS}.`, playerS && `Player verzija: ${playerS}.`, "Player verzija ima uži, atletski kroj. Za preporuku veličine piši nam na WhatsApp."].filter(Boolean).join(" ") });
+  faq.push({ q: "Koja je razlika između Fan i Player verzije?", a: "Fan verzija ima regularni kroj i standardni sportski materijal, za navijanje i svakodnevno nošenje. Player verzija ima uži, atletski kroj, lagani premium materijal i oštrije, slojevite detalje grba." });
+  if (long || gk)
+    faq.push({ q: `Da li postoji ${team.name} dres sa dugim rukavima${gk ? " ili golmanski dres" : ""}?`, a: [long && `Da, deo modela postoji i sa dugim rukavima.`, gk && `U ponudi je i golmanski dres.`, "Svi modeli su navedeni u tabeli iznad."].filter(Boolean).join(" ") });
+  faq.push({ q: `Kako da poručim ${team.name} dres?`, a: `Izaberi model i veličinu, dodaj dres u korpu i pošalji porudžbinu preko WhatsApp-a, gde je potvrđujemo. ${c.settings.deliveryText}, dostava širom Srbije.` });
+  return faq;
+}
+
+export function ClubGuide({ c, team, faq }: { c: Catalog; team: CatalogTeam; faq: { q: string; a: string }[] }) {
+  const live = c.products.filter((p) => p.teamSlug === team.slug && p.status !== "draft");
+  if (!live.length) return null;
+  const order = { home: 0, away: 1, third: 2 } as const;
+  const rows = [...live].sort((a, b) => (order[a.kitType as keyof typeof order] ?? 3) - (order[b.kitType as keyof typeof order] ?? 3) || (a.version === b.version ? 0 : a.version === "fan" ? -1 : 1));
+  return (
+    <section aria-labelledby="h-kupovina" className="mt-20 border-t border-line pt-10">
+      <h2 id="h-kupovina" className="display display-md">{team.name} dres 2026/27: modeli i cene</h2>
+      <div className="mt-6">
+        <table className="w-full text-left text-[0.9375rem]">
+          <thead className="eyebrow border-b border-line">
+            <tr><th className="py-3 pr-4 font-normal">Model</th><th className="hidden py-3 pr-4 font-normal sm:table-cell">Verzija</th><th className="hidden py-3 pr-4 font-normal sm:table-cell">Veličine</th><th className="py-3 font-normal text-right">Cena</th></tr>
+          </thead>
+          <tbody className="divide-y divide-line text-silver">
+            {rows.map((p) => (
+              <tr key={p.slug}>
+                <td className="py-3 pr-4"><Link href={p.path} className="link-underline text-chalk">{p.kitType ? `${KIT_LABEL[p.kitType]} dres` : p.title}{/golmanski/i.test(p.title) ? " · golmanski" : ""}{/dugi rukav/i.test(p.title) ? " · dugi rukav" : ""}</Link>
+                  <span className="mt-0.5 block text-sm text-steel sm:hidden">{p.version === "player" ? "Player" : p.version === "fan" ? "Fan" : ""}{p.sizes.length ? ` · ${sizeRange(p.sizes)}` : ""}</span></td>
+                <td className="hidden py-3 pr-4 sm:table-cell">{p.version === "player" ? "Player" : p.version === "fan" ? "Fan" : "—"}</td>
+                <td className="hidden py-3 pr-4 whitespace-nowrap sm:table-cell">{p.sizes.length ? sizeRange(p.sizes) : "na upit"}</td>
+                <td className="py-3 pl-3 text-right align-top whitespace-nowrap text-chalk">{p.price != null ? rsd(p.price) : "na upit"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {faq.length > 0 && (
+        <div className="mt-12">
+          <h2 className="display display-md">Česta pitanja — {team.name} dres</h2>
+          <div className="mt-6 divide-y divide-line border-y border-line">
+            {faq.map((f) => (
+              <details key={f.q} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.0625rem] font-semibold [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-semibold">{f.q}</h3>
+                  <span aria-hidden className="text-xl text-lime transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-[62ch] pb-6 text-silver">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

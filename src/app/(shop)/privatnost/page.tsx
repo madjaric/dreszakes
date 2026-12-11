@@ -4,7 +4,7 @@ import ConsentReset from "@/components/ConsentReset";
 
 export const metadata: Metadata = {
   title: "Privatnost i kolačići",
-  description: "Koje podatke sajt Dres za Keš koristi: korpa u tvom pregledaču, porudžbina preko WhatsApp-a i Google Analytics samo uz saglasnost.",
+  description: "Koje podatke sajt Dres za Keš koristi: korpa u tvom pregledaču, porudžbina preko WhatsApp-a Google Analytics samo uz saglasnost i brojanje poseta bez kolačića.",
   alternates: { canonical: "/privatnost" },
 };
 
@@ -21,6 +21,8 @@ export default function Privacy() {
       <p className={p}>Kada pošalješ porudžbinu, sajt otvara WhatsApp sa pripremljenom porukom. Šta ćeš poslati odlučuješ ti; podatke iz poruke koristimo za potvrdu i isporuku porudžbine. Kako se poručuje opisano je na stranici <Link href="/dostava-i-narucivanje" className="text-chalk underline decoration-lime underline-offset-4">Dostava i naručivanje</Link>.</p>
       <h2 className="display display-md mt-12">Google Analytics</h2>
       <p className={p}>Uz tvoju saglasnost koristimo Google Analytics da vidimo koje stranice se posećuju i kako se sajt koristi (npr. pregled dresa, dodavanje u korpu, otvaranje porudžbine). Dok ne prihvatiš, analitički kolačići se ne postavljaju. Kolačiće za oglašavanje ne koristimo.</p>
+      <h2 className="display display-md mt-12">Brojanje poseta bez kolačića</h2>
+      <p className={p}>Za ukupan broj poseta koristimo Vercel Web Analytics. Ne postavlja kolačiće i ne čuva ništa u tvom pregledaču, ne prati te na drugim sajtovima i ne koristi se za oglašavanje. Beleži samo zbirne podatke: koja stranica je otvorena, odakle je poseta došla, zemlju i vrstu uređaja i pregledača.</p>
       <div className="mt-6"><ConsentReset /></div>
     </div>
   );

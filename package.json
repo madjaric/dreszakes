@@ -19,6 +19,7 @@
     "@electric-sql/pglite": "^0.5.16",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.45.4",
     "motion": "^14.13.0",
