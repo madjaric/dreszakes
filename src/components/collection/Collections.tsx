@@ -315,7 +315,7 @@ export function clubFaq(c: Catalog, team: CatalogTeam, forms?: { gen: string; po
   faq.push({ q: "Koja je razlika između Fan i Player verzije?", a: "Fan verzija ima regularni kroj i standardni sportski materijal, za navijanje i svakodnevno nošenje. Player verzija ima uži, atletski kroj, lagani premium materijal i oštrije, slojevite detalje grba." });
   if (long || gk)
     faq.push({ q: `Da li postoji ${team.name} dres sa dugim rukavima${gk ? " ili golmanski dres" : ""}?`, a: [long && `Da, deo modela postoji i sa dugim rukavima.`, gk && `U ponudi je i golmanski dres.`, "Svi modeli su navedeni u tabeli iznad."].filter(Boolean).join(" ") });
-  faq.push({ q: `Kako da poručim ${team.name} dres?`, a: `Izaberi model i veličinu, dodaj dres u korpu i pošalji porudžbinu preko WhatsApp-a, gde je potvrđujemo. ${c.settings.deliveryText}, dostava širom Srbije.` });
+  faq.push({ q: `Kako da poručim ${team.name} dres?`, a: `Izaberi model i veličinu, dodaj dres u korpu i pošalji porudžbinu preko WhatsApp-a, gde je potvrđujemo. ${c.settings.deliveryText} širom Srbije${c.settings.freeShipping ? ", besplatno" : ""}.` });
   return faq;
 }
 
