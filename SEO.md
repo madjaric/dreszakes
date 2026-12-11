@@ -82,3 +82,10 @@ The catalog consists of club and national-team kits sourced from a supplier, sol
 | Backlinks | Not measured yet (GSC Links report fills in over days) | GSC / Bing |
 | Lab performance (Slow 4G, 4× CPU) | Home LCP 2.1 s, CLS 0; product pages LCP 3.0–3.6 s mobile, 1.9–3.0 s desktop | own CDP test on live site |
 | Core Web Vitals field data | None yet (needs real Chrome traffic) | GSC / CrUX |
+
+## 2026-12-11 — push for "arsenal dres", "manchester united dres", generic "dresovi" (commit d2169d9)
+Baseline (GSC, 28 d to 2026-12-09): 57 clicks, 966 impressions, avg pos 8.8, 121 indexed.
+"arsenal dres" pos 9.0 (31 impr), "dresovi arsenal" 19, "dres arsenala" 14.7; "manchester united dres" 43, "manchester unitedov dres" 34 (Google showed a product page, not the club page).
+SERP 2026-12-11: arsenal dres → KupujemProdajem, Sport Vision ×2, then dreszakes; generic "fudbalski dresovi" = Sport Vision, Sportzon, Djak, Decathlon (big retailers).
+Done: club-page model table + data-only FAQ (+FAQPage LD) with real search forms (lib/club-seo.ts), footer "Popularni dresovi" sitewide links, /prodavnica H1 "Fudbalski dresovi" + intro links, Vercel Web Analytics (cookieless).
+Next: after deploy request indexing for /klubovi/premier-league/arsenal and /manchester-united; re-check positions after 14 days. Off-page (owner): Instagram bio/highlights link to club pages, real customer reviews, mentions on fan sites/forums (no paid links).
