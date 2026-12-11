@@ -99,6 +99,15 @@ export default async function ProductPage({ p }: { p: CatalogProduct }) {
   if (p.status !== "draft" && p.price != null) {
     const photos = [...new Set([p.images.front, ...(p.images.gallery ?? [])].filter(Boolean) as string[])].slice(0, 6).map((x) => abs(ogImageFor(x)));
     const buyable = p.status === "active" && p.sizes.length > 0;
+    // Shipping exactly as the product page states it: free (site setting) and the delivery days from the
+    // delivery text ("Dostava 10-14 radnih dana"). Omitted when either fact is missing.
+    const days = c.settings.deliveryText.match(/(\d+)\s*[-–]\s*(\d+)/);
+    const shipping = c.settings.freeShipping && days ? {
+      "@type": "OfferShippingDetails",
+      shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "RSD" },
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "RS" },
+      deliveryTime: { "@type": "ShippingDeliveryTime", transitTime: { "@type": "QuantitativeValue", minValue: Number(days[1]), maxValue: Number(days[2]), unitCode: "DAY" } },
+    } : null;
     ld.push({
       "@type": "Product",
       name: p.title,
@@ -114,6 +123,7 @@ export default async function ProductPage({ p }: { p: CatalogProduct }) {
         price: p.price,
         ...(buyable ? { availability: "https://schema.org/BackOrder" } : {}),
         seller: { "@id": abs("/#organization") },
+        ...(shipping ? { shippingDetails: shipping } : {}),
       },
     });
   }

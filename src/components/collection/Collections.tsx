@@ -295,7 +295,7 @@ export function SiblingClubs({ c, team, leagueName }: { c: Catalog; team: Catalo
  * questions people search for (price, sizes, Fan vs Player, ordering). Facts come only from the catalog
  * and site settings. Returns the visible FAQ so the page can emit matching FAQPage JSON-LD.
  */
-export function clubFaq(c: Catalog, team: CatalogTeam, forms?: { gen: string; poss: string }) {
+export function clubFaq(c: Catalog, team: CatalogTeam, forms?: { gen: string; poss: string }, label = "2026/27") {
   const live = c.products.filter((p) => p.teamSlug === team.slug && p.status !== "draft");
   if (!live.length) return [];
   const min = (v: string) => { const ps = live.filter((p) => p.version === v && p.price != null).map((p) => p.price!); return ps.length ? Math.min(...ps) : null; };
@@ -309,7 +309,7 @@ export function clubFaq(c: Catalog, team: CatalogTeam, forms?: { gen: string; po
   const gk = live.some((p) => /golmanski/i.test(p.title));
   const faq: { q: string; a: string }[] = [];
   if (fan != null || player != null)
-    faq.push({ q: `Koliko košta ${priceQ}?`, a: `${team.name} dres za sezonu 2026/27 košta ${uniform ? "" : "od "}${[fan != null && `${rsd(fan)} u Fan verziji`, player != null && `${rsd(player)} u Player verziji`].filter(Boolean).join(", a ")}.${uniform ? ` Cena je ista za sve veličine${long ? ", i za kratke i za duge rukave" : ""}.` : ""}` });
+    faq.push({ q: `Koliko košta ${priceQ}?`, a: `${team.name} dres ${label} košta ${uniform ? "" : "od "}${[fan != null && `${rsd(fan)} u Fan verziji`, player != null && `${rsd(player)} u Player verziji`].filter(Boolean).join(", a ")}.${uniform ? ` Cena je ista za sve veličine${long ? ", i za kratke i za duge rukave" : ""}.` : ""}` });
   if (fanS || playerS)
     faq.push({ q: `Koje veličine ima ${poss}?`, a: [fanS && `Fan verzija: ${fanS}.`, playerS && `Player verzija: ${playerS}.`, "Player verzija ima uži, atletski kroj. Za preporuku veličine piši nam na WhatsApp."].filter(Boolean).join(" ") });
   faq.push({ q: "Koja je razlika između Fan i Player verzije?", a: "Fan verzija ima regularni kroj i standardni sportski materijal, za navijanje i svakodnevno nošenje. Player verzija ima uži, atletski kroj, lagani premium materijal i oštrije, slojevite detalje grba." });
@@ -319,14 +319,14 @@ export function clubFaq(c: Catalog, team: CatalogTeam, forms?: { gen: string; po
   return faq;
 }
 
-export function ClubGuide({ c, team, faq }: { c: Catalog; team: CatalogTeam; faq: { q: string; a: string }[] }) {
+export function ClubGuide({ c, team, faq, label = "2026/27" }: { c: Catalog; team: CatalogTeam; faq: { q: string; a: string }[]; label?: string }) {
   const live = c.products.filter((p) => p.teamSlug === team.slug && p.status !== "draft");
   if (!live.length) return null;
   const order = { home: 0, away: 1, third: 2 } as const;
   const rows = [...live].sort((a, b) => (order[a.kitType as keyof typeof order] ?? 3) - (order[b.kitType as keyof typeof order] ?? 3) || (a.version === b.version ? 0 : a.version === "fan" ? -1 : 1));
   return (
     <section aria-labelledby="h-kupovina" className="mt-20 border-t border-line pt-10">
-      <h2 id="h-kupovina" className="display display-md">{team.name} dres 2026/27: modeli i cene</h2>
+      <h2 id="h-kupovina" className="display display-md">{team.name} dres {label}: modeli i cene</h2>
       <div className="mt-6">
         <table className="w-full text-left text-[0.9375rem]">
           <thead className="eyebrow border-b border-line">
