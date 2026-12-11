@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev -p 5320",
-    "build": "tsx scripts/snapshot-catalog.ts && next build",
+    "build": "tsx scripts/snapshot-catalog.ts && node scripts/build-image-variants.mjs && next build",
     "start": "next start -p 5321",
     "lint": "next lint",
     "catalog:import": "node scripts/import-catalog.mjs",

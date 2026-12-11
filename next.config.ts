@@ -7,8 +7,12 @@ const config: NextConfig = {
   outputFileTracingIncludes: { "/*": ["./.catalog/snapshot.json"] },
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   experimental: { serverActions: { bodySizeLimit: "12mb" } },
+  // Own loader + build-time variants instead of Vercel Image Optimization (quota → 402, blank photos).
   images: {
-    formats: ["image/avif", "image/webp"],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [480, 1080],
+    imageSizes: [96, 256],
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
   async headers() {
@@ -29,7 +33,7 @@ const config: NextConfig = {
       },
       // Product photos, hero cutouts and share images. File names are reused when a photo is
       // replaced, so they are cached for a week (and served stale while revalidating), not forever.
-      ...["/catalog/:path*", "/hero/:path*", "/og/:path*", "/images/:path*"].map((source) => ({
+      ...["/_v/:path*", "/catalog/:path*", "/hero/:path*", "/og/:path*", "/images/:path*"].map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       })),
